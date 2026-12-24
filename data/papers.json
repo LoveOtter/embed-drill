@@ -1,0 +1,506 @@
+[
+  {
+    "id": "01",
+    "code": "P01",
+    "fullTitle": "第 01 套　固件开发综合问答",
+    "title": "固件开发综合问答",
+    "questionCount": 17,
+    "mainTopics": [
+      "工程实践",
+      "限定符",
+      "链接与作用域",
+      "指针"
+    ],
+    "gapNote": null,
+    "note": "按内容重排照片。个人经历题没有唯一答案。原表格没有字母，为便于对照，按从左到右、从上到下补上编号。",
+    "typeCounts": {
+      "survey": 3,
+      "short_answer": 10,
+      "single": 1,
+      "code_output": 1,
+      "translation": 1,
+      "coding": 1
+    }
+  },
+  {
+    "id": "02",
+    "code": "P02",
+    "fullTitle": "第 02 套　佳思德科技 · 按键与 LED",
+    "title": "佳思德科技 · 按键与 LED",
+    "questionCount": 3,
+    "mainTopics": [
+      "定时与状态机",
+      "GPIO"
+    ],
+    "gapNote": null,
+    "note": "",
+    "typeCounts": {
+      "coding": 3
+    }
+  },
+  {
+    "id": "03",
+    "code": "P03",
+    "fullTitle": "第 03 套　无刷电机 · 软硬件基础",
+    "title": "无刷电机 · 软硬件基础",
+    "questionCount": 6,
+    "mainTopics": [
+      "元器件",
+      "GPIO",
+      "看门狗",
+      "结构体"
+    ],
+    "gapNote": null,
+    "note": "",
+    "typeCounts": {
+      "coding": 1,
+      "circuit": 2,
+      "short_answer": 3
+    }
+  },
+  {
+    "id": "04",
+    "code": "P04",
+    "fullTitle": "第 04 套　外部看门狗",
+    "title": "外部看门狗",
+    "questionCount": 1,
+    "mainTopics": [
+      "看门狗"
+    ],
+    "gapNote": null,
+    "note": "同一设计题以底部追加的 300 s 和两次有效喂狗要求为准。",
+    "typeCounts": {
+      "coding": 1
+    }
+  },
+  {
+    "id": "05",
+    "code": "P05",
+    "fullTitle": "第 05 套　佳联芯 · 固件开发",
+    "title": "佳联芯 · 固件开发",
+    "questionCount": 12,
+    "mainTopics": [
+      "宏与预处理",
+      "控制流",
+      "整数转换",
+      "指针"
+    ],
+    "gapNote": null,
+    "note": "",
+    "typeCounts": {
+      "short_answer": 10,
+      "coding": 1,
+      "code_output": 1
+    }
+  },
+  {
+    "id": "06",
+    "code": "P06",
+    "fullTitle": "第 06 套　睿达科技 · 裸机编程",
+    "title": "睿达科技 · 裸机编程",
+    "questionCount": 11,
+    "mainTopics": [
+      "控制流",
+      "宏与预处理",
+      "限定符",
+      "中断"
+    ],
+    "gapNote": null,
+    "note": "第 1～5 题为解释题，6～11 为编程题。",
+    "typeCounts": {
+      "short_answer": 5,
+      "coding": 6
+    }
+  },
+  {
+    "id": "07",
+    "code": "P07",
+    "fullTitle": "第 07 套　C 与操作系统",
+    "title": "C 与操作系统",
+    "questionCount": 17,
+    "mainTopics": [
+      "限定符",
+      "字符串",
+      "宏与预处理",
+      "控制流"
+    ],
+    "gapNote": null,
+    "note": "",
+    "typeCounts": {
+      "short_answer": 14,
+      "code_output": 2,
+      "coding": 1
+    }
+  },
+  {
+    "id": "08",
+    "code": "P08",
+    "fullTitle": "第 08 套　C 与 C++ 程序分析",
+    "title": "C 与 C++ 程序分析",
+    "questionCount": 10,
+    "mainTopics": [
+      "指针",
+      "控制流",
+      "字符串",
+      "宏与预处理"
+    ],
+    "gapNote": null,
+    "note": "前两题按 C++17 的内建运算和普通函数讨论。其余按 C 讨论。第 10 题的 A、B、C 是三项返回要求。",
+    "typeCounts": {
+      "single": 2,
+      "short_answer": 2,
+      "coding": 2,
+      "code_output": 4
+    }
+  },
+  {
+    "id": "09",
+    "code": "P09",
+    "fullTitle": "第 09 套　美芯微半导体科技 · 电子与单片机",
+    "title": "美芯微半导体科技 · 电子与单片机",
+    "questionCount": 24,
+    "mainTopics": [
+      "电路分析",
+      "存储器",
+      "元器件",
+      "进制"
+    ],
+    "gapNote": null,
+    "note": "第 1～14 题为综合部分，15～19 为单片机，20～24 为 C 语言。",
+    "typeCounts": {
+      "circuit": 7,
+      "short_answer": 15,
+      "coding": 2
+    }
+  },
+  {
+    "id": "10",
+    "code": "P10",
+    "fullTitle": "第 10 套　嵌入式软硬件与自动控制",
+    "title": "嵌入式软硬件与自动控制",
+    "questionCount": 15,
+    "mainTopics": [
+      "电路分析",
+      "电机驱动",
+      "定时与状态机",
+      "结构体"
+    ],
+    "gapNote": null,
+    "note": "电路方案用于笔试原理分析，未做实物设计验证。",
+    "typeCounts": {
+      "circuit": 6,
+      "coding": 3,
+      "short_answer": 6
+    }
+  },
+  {
+    "id": "11",
+    "code": "P11",
+    "fullTitle": "第 11 套　初级嵌入式软件 · 卷二",
+    "title": "初级嵌入式软件 · 卷二",
+    "questionCount": 10,
+    "mainTopics": [
+      "控制流",
+      "字符串",
+      "指针"
+    ],
+    "gapNote": null,
+    "note": "",
+    "typeCounts": {
+      "single": 6,
+      "code_output": 2,
+      "coding": 2
+    }
+  },
+  {
+    "id": "12",
+    "code": "P12",
+    "fullTitle": "第 12 套　通信与系统调试",
+    "title": "通信与系统调试",
+    "questionCount": 12,
+    "mainTopics": [
+      "指针",
+      "工程实践",
+      "串行通信",
+      "整数转换"
+    ],
+    "gapNote": null,
+    "note": "",
+    "typeCounts": {
+      "code_output": 2,
+      "short_answer": 6,
+      "coding": 3,
+      "circuit": 1
+    }
+  },
+  {
+    "id": "13",
+    "code": "P13",
+    "fullTitle": "第 13 套　OPTEK · 嵌入式技能测试",
+    "title": "OPTEK · 嵌入式技能测试",
+    "questionCount": 34,
+    "mainTopics": [
+      "指针",
+      "控制流",
+      "位运算",
+      "技术英语"
+    ],
+    "gapNote": null,
+    "note": "第 1～20 题填空，21～26 为选择，27～30 为编程（原卷末两道任选一道，均解答），31～34 为英译汉。",
+    "typeCounts": {
+      "fill": 20,
+      "single": 4,
+      "multi": 2,
+      "coding": 4,
+      "translation": 4
+    }
+  },
+  {
+    "id": "14",
+    "code": "P14",
+    "fullTitle": "第 14 套　诚谦信息技术 · C 语言",
+    "title": "诚谦信息技术 · C 语言",
+    "questionCount": 10,
+    "mainTopics": [
+      "指针",
+      "宏与预处理",
+      "限定符",
+      "位运算"
+    ],
+    "gapNote": null,
+    "note": "",
+    "typeCounts": {
+      "short_answer": 5,
+      "code_output": 3,
+      "coding": 2
+    }
+  },
+  {
+    "id": "15",
+    "code": "P15",
+    "fullTitle": "第 15 套　采样滤波程序阅读",
+    "title": "采样滤波程序阅读",
+    "questionCount": 1,
+    "mainTopics": [
+      "ADC"
+    ],
+    "gapNote": null,
+    "note": "",
+    "typeCounts": {
+      "short_answer": 1
+    }
+  },
+  {
+    "id": "16",
+    "code": "P16",
+    "fullTitle": "第 16 套　软件基础与约瑟夫问题",
+    "title": "软件基础与约瑟夫问题",
+    "questionCount": 27,
+    "mainTopics": [
+      "数据结构",
+      "控制流",
+      "指针",
+      "宏与预处理"
+    ],
+    "gapNote": "原卷未见第 19～23 题（未补造）",
+    "note": "照片从第 18 题直接跳至第 24 题，未见第 19～23 题。",
+    "typeCounts": {
+      "short_answer": 23,
+      "code_output": 2,
+      "coding": 2
+    }
+  },
+  {
+    "id": "17",
+    "code": "P17",
+    "fullTitle": "第 17 套　指针与程序阅读",
+    "title": "指针与程序阅读",
+    "questionCount": 5,
+    "mainTopics": [
+      "指针",
+      "整数转换",
+      "数值计算"
+    ],
+    "gapNote": null,
+    "note": "原卷要求忽略大小写及中文标点错误。",
+    "typeCounts": {
+      "short_answer": 1,
+      "code_output": 3,
+      "coding": 1
+    }
+  },
+  {
+    "id": "18",
+    "code": "P18",
+    "fullTitle": "第 18 套　模拟电路",
+    "title": "模拟电路",
+    "questionCount": 8,
+    "mainTopics": [
+      "电路分析",
+      "元器件",
+      "数字逻辑"
+    ],
+    "gapNote": null,
+    "note": "",
+    "typeCounts": {
+      "circuit": 8
+    }
+  },
+  {
+    "id": "19",
+    "code": "P19",
+    "fullTitle": "第 19 套　C 语言简答",
+    "title": "C 语言简答",
+    "questionCount": 9,
+    "mainTopics": [
+      "控制流",
+      "指针",
+      "数据结构",
+      "限定符"
+    ],
+    "gapNote": "原卷未见第 7 题，且第 9 题右侧裁切",
+    "note": "照片未见第 7 题。第 9 题右栏被裁切，只能给出条件化示例。",
+    "typeCounts": {
+      "coding": 1,
+      "short_answer": 6,
+      "code_output": 2
+    }
+  },
+  {
+    "id": "20",
+    "code": "P20",
+    "fullTitle": "第 20 套　C 语言与内存布局",
+    "title": "C 语言与内存布局",
+    "questionCount": 10,
+    "mainTopics": [
+      "限定符",
+      "宏与预处理",
+      "指针",
+      "字符串"
+    ],
+    "gapNote": null,
+    "note": "",
+    "typeCounts": {
+      "short_answer": 9,
+      "coding": 1
+    }
+  },
+  {
+    "id": "21",
+    "code": "P21",
+    "fullTitle": "第 21 套　KOTEI · 嵌入式编程",
+    "title": "KOTEI · 嵌入式编程",
+    "questionCount": 2,
+    "mainTopics": [
+      "控制流",
+      "数值计算"
+    ],
+    "gapNote": "原卷只见第 19、20 题（1～18 题缺失）",
+    "note": "目录仅有原题 19 和 20 两张截图。",
+    "typeCounts": {
+      "coding": 2
+    }
+  },
+  {
+    "id": "22",
+    "code": "P22",
+    "fullTitle": "第 22 套　在线笔试截图",
+    "title": "在线笔试截图",
+    "questionCount": 16,
+    "mainTopics": [
+      "控制流",
+      "指针",
+      "字符串",
+      "宏与预处理"
+    ],
+    "gapNote": "原卷仅 16 张截图（缺平台第 1 题；第 12、13 题选项不全）",
+    "note": "按文件名 1.jpg 至 16.jpg 编号。平台题号倒序，未见平台第 1 题。截图 12、13 的选项区被遮挡，仅按题意作答。",
+    "typeCounts": {
+      "coding": 2,
+      "single": 12,
+      "fill": 2
+    }
+  },
+  {
+    "id": "23",
+    "code": "P23",
+    "fullTitle": "第 23 套　嵌入式软件工程师",
+    "title": "嵌入式软件工程师",
+    "questionCount": 11,
+    "mainTopics": [
+      "ADC",
+      "电路分析",
+      "结构体",
+      "指针"
+    ],
+    "gapNote": "原卷未见第 11 题（未补造）",
+    "note": "照片从第 10 题跳至第 12 题，未见第 11 题。",
+    "typeCounts": {
+      "short_answer": 7,
+      "coding": 1,
+      "single": 1,
+      "circuit": 2
+    }
+  },
+  {
+    "id": "24",
+    "code": "P24",
+    "fullTitle": "第 24 套　C 语言选择与编程",
+    "title": "C 语言选择与编程",
+    "questionCount": 20,
+    "mainTopics": [
+      "指针",
+      "控制流",
+      "宏与预处理",
+      "数据结构"
+    ],
+    "gapNote": "第 4 题 D 项右端裁切；第 11 题无 C17 合法解",
+    "note": "第 4 题 D 项右端被裁，已按可见模式说明。第 11 题没有符合 C 标准的选项。",
+    "typeCounts": {
+      "single": 15,
+      "short_answer": 2,
+      "code_output": 1,
+      "coding": 2
+    }
+  },
+  {
+    "id": "25",
+    "code": "P25",
+    "fullTitle": "第 25 套　晶讯技术股份 · 逻辑与 C",
+    "title": "晶讯技术股份 · 逻辑与 C",
+    "questionCount": 20,
+    "mainTopics": [
+      "控制流",
+      "逻辑推理",
+      "字符串",
+      "指针"
+    ],
+    "gapNote": null,
+    "note": "第 1～5 题逻辑，6～15 为 C 单选，16～17 为阅读，18～19 为填空，20 为 strcpy 两问。手写答案仅供比对。",
+    "typeCounts": {
+      "single": 15,
+      "code_output": 1,
+      "short_answer": 1,
+      "fill": 2,
+      "coding": 1
+    }
+  },
+  {
+    "id": "26",
+    "code": "P26",
+    "fullTitle": "第 26 套　C 语言输出题",
+    "title": "C 语言输出题",
+    "questionCount": 4,
+    "mainTopics": [
+      "指针",
+      "位运算",
+      "控制流"
+    ],
+    "gapNote": null,
+    "note": "",
+    "typeCounts": {
+      "code_output": 3,
+      "short_answer": 1
+    }
+  }
+]
