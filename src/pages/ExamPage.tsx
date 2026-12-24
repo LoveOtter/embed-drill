@@ -40,6 +40,7 @@ export function ExamPage() {
   const [customMinutes, setCustomMinutes] = useState<number>(40);
 
   const [exam, setExam] = useState<GeneratedExam | null>(null);
+  const [activeRecordId, setActiveRecordId] = useState<string | null>(null);
   const [currentIdx, setCurrentIdx] = useState(0);
   const [remainingSec, setRemainingSec] = useState(0);
   const [answers, setAnswers] = useState<Record<string, { choices?: string[]; text?: string }>>({});
@@ -50,21 +51,22 @@ export function ExamPage() {
   const [importedWrong, setImportedWrong] = useState(false);
   const [copiedReport, setCopiedReport] = useState(false);
 
+  // Pure countdown tick only (never calls finishExam inside state updater)
   useEffect(() => {
     if (stage !== 'active') return;
     const id = window.setInterval(() => {
-      setRemainingSec((prev) => {
-        if (prev <= 1) {
-          window.clearInterval(id);
-          finishExam(0);
-          return 0;
-        }
-        return prev - 1;
-      });
+      setRemainingSec((prev) => (prev <= 1 ? 0 : prev - 1));
     }, 1000);
     return () => window.clearInterval(id);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [stage, exam]);
+
+  // Trigger timeout submission cleanly from effect with latest answers closure
+  useEffect(() => {
+    if (stage === 'active' && exam && remainingSec === 0) {
+      finishExam(0);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [stage, exam, remainingSec]);
 
   const startExam = () => {
     const gen = generateExam(selectedMode, questions, snapshot.progress, {
@@ -73,6 +75,7 @@ export function ExamPage() {
       durationSec: customMinutes * 60,
     });
     setExam(gen);
+    setActiveRecordId(`exam-${Date.now()}`);
     setCurrentIdx(0);
     setRemainingSec(gen.durationSec);
     setAnswers({});
@@ -80,7 +83,13 @@ export function ExamPage() {
     setSubScores({});
     setImportedWrong(false);
     setStage('active');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (typeof window.scrollTo === 'function') {
+      try {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } catch {
+        // ignore jsdom unimplemented scrollTo
+      }
+    }
   };
 
   const examQuestions = useMemo(
@@ -136,14 +145,16 @@ export function ExamPage() {
     };
   }, [answers, exam, examQuestions, subScores]);
 
-  const finishExam = (remSec = remainingSec) => {
+  const persistExamRecord = (
+    remSec: number,
+    nextSubScores: Record<string, number>,
+    recordId: string
+  ) => {
     if (!exam) return;
-    setStage('report');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-
-    // Record initial snapshot (objective scored immediately)
     let objCorrect = 0;
     let objTotal = 0;
+    let subEarned = 0;
+    let subTotal = 0;
     const earnedById: Record<string, number> = {};
     for (const q of examQuestions) {
       if (q.type === 'single' || q.type === 'multi') {
@@ -152,24 +163,46 @@ export function ExamPage() {
         const ok = res.verdict === 'correct' || res.verdict === 'acceptable' || res.verdict === 'controversy_info';
         if (ok) objCorrect += 1;
         earnedById[q.id] = ok ? 1 : 0;
+      } else if (q.type !== 'survey') {
+        subTotal += 1;
+        const s = nextSubScores[q.id] ?? 0;
+        subEarned += s;
+        earnedById[q.id] = s;
       }
     }
+    const totalPossible = objTotal + subTotal;
+    const totalEarned = objCorrect + subEarned;
     const rec: ExamRecord = {
-      id: `exam-${Date.now()}`,
+      id: recordId,
       mode: exam.mode,
       title: exam.title,
       createdAt: Date.now(),
       durationSec: exam.durationSec,
       elapsedSec: Math.max(1, exam.durationSec - remSec),
       questionIds: exam.questionIds,
-      scorePercent: objTotal > 0 ? Math.round((objCorrect / objTotal) * 100) : 0,
+      scorePercent: totalPossible > 0 ? Math.round((totalEarned / totalPossible) * 100) : 0,
       objectiveCorrect: objCorrect,
       objectiveTotal: objTotal,
-      subjectiveScore: 0,
-      subjectiveTotal: examQuestions.length - objTotal,
+      subjectiveScore: subEarned,
+      subjectiveTotal: subTotal,
       domainScores: computeDomainScores(examQuestions, earnedById),
     };
     addExamRecord(rec);
+  };
+
+  const finishExam = (remSec = remainingSec) => {
+    if (!exam) return;
+    const rid = activeRecordId ?? `exam-${Date.now()}`;
+    setActiveRecordId(rid);
+    setStage('report');
+    if (typeof window.scrollTo === 'function') {
+      try {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } catch {
+        // ignore jsdom
+      }
+    }
+    persistExamRecord(remSec, subScores, rid);
   };
 
   const copyBattleReport = async () => {
@@ -605,7 +638,13 @@ export function ExamPage() {
                             <button
                               key={b.val}
                               type="button"
-                              onClick={() => setSubScores((prev) => ({ ...prev, [q.id]: b.val }))}
+                              onClick={() => {
+                                const nextSub = { ...subScores, [q.id]: b.val };
+                                setSubScores(nextSub);
+                                if (activeRecordId) {
+                                  persistExamRecord(remainingSec, nextSub, activeRecordId);
+                                }
+                              }}
                               className={`rounded-md border px-2 py-0.5 font-medium ${
                                 subVal === b.val ? `${b.cls} bg-[var(--bg-elevated)] font-bold` : 'border-[var(--border-silk)] text-[var(--ink-muted)]'
                               }`}

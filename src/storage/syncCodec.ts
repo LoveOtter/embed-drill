@@ -66,8 +66,22 @@ export function encodeSyncCode(snapshot: UserProgressSnapshot): string {
 }
 
 export type DecodeResult =
-  | { ok: true; snapshot: UserProgressSnapshot }
+  | { ok: true; snapshot: UserProgressSnapshot; isCompact?: boolean }
   | { ok: false; error: string };
+
+const COMPACT_PREFS_SENTINEL = '__COMPACT_NO_PREFS__';
+
+function isValidProgressEntry(val: unknown): val is QuestionProgress {
+  if (!val || typeof val !== 'object' || Array.isArray(val)) return false;
+  const p = val as Record<string, unknown>;
+  return (
+    typeof p.questionId === 'string' &&
+    p.questionId.length > 0 &&
+    (p.mastery === 'unknown' || p.mastery === 'fuzzy' || p.mastery === 'mastered') &&
+    typeof p.attempts === 'number' &&
+    Number.isFinite(p.attempts)
+  );
+}
 
 export function decodeSyncCode(raw: string): DecodeResult {
   const trimmed = raw.trim();
@@ -101,10 +115,15 @@ export function decodeSyncCode(raw: string): DecodeResult {
     }
     return {
       ok: true,
+      isCompact: true,
       snapshot: {
         ...EMPTY_SNAPSHOT,
         updatedAt: Date.now(),
         progress,
+        preferences: {
+          ...EMPTY_SNAPSHOT.preferences,
+          errataRepoUrl: COMPACT_PREFS_SENTINEL,
+        },
       },
     };
   } catch {
@@ -115,19 +134,59 @@ export function decodeSyncCode(raw: string): DecodeResult {
 export function parseJsonBackup(raw: string): DecodeResult {
   try {
     const parsed = JSON.parse(raw) as Partial<UserProgressSnapshot>;
-    if (!parsed || parsed.version !== 1 || typeof parsed.progress !== 'object' || parsed.progress === null) {
+    if (
+      !parsed ||
+      typeof parsed !== 'object' ||
+      parsed.version !== 1 ||
+      typeof parsed.progress !== 'object' ||
+      parsed.progress === null ||
+      Array.isArray(parsed.progress)
+    ) {
       return { ok: false, error: 'JSON 备份格式无效或版本号不匹配（需 version: 1）' };
     }
+
+    const sanitizedProgress: Record<string, QuestionProgress> = {};
+    for (const [key, entry] of Object.entries(parsed.progress as Record<string, unknown>)) {
+      if (!isValidProgressEntry(entry)) {
+        return { ok: false, error: `JSON 备份中的题目记录 "${key}" 结构损坏，已中止导入` };
+      }
+      sanitizedProgress[key] = {
+        questionId: entry.questionId,
+        mastery: entry.mastery,
+        attempts: entry.attempts,
+        correctCount: typeof entry.correctCount === 'number' ? entry.correctCount : 0,
+        streak: typeof entry.streak === 'number' ? entry.streak : 0,
+        inWrongBook: Boolean(entry.inWrongBook),
+        bookmarked: Boolean(entry.bookmarked),
+        lastChoice: Array.isArray(entry.lastChoice) ? entry.lastChoice.map(String) : undefined,
+        fillAnswer: typeof entry.fillAnswer === 'string' ? entry.fillAnswer : undefined,
+        draftCode: typeof entry.draftCode === 'string' ? entry.draftCode : undefined,
+        checkedKeyPoints: Array.isArray(entry.checkedKeyPoints)
+          ? entry.checkedKeyPoints.filter((n): n is number => typeof n === 'number')
+          : undefined,
+        note: typeof entry.note === 'string' ? entry.note : undefined,
+        lastPracticedAt: typeof entry.lastPracticedAt === 'number' ? entry.lastPracticedAt : 0,
+        nextReviewAt: typeof entry.nextReviewAt === 'number' ? entry.nextReviewAt : 0,
+      };
+    }
+
+    const validExams = Array.isArray(parsed.examHistory)
+      ? parsed.examHistory.filter(
+          (e): e is UserProgressSnapshot['examHistory'][number] =>
+            Boolean(e && typeof e === 'object' && typeof e.id === 'string' && Array.isArray(e.questionIds))
+        )
+      : [];
+
     return {
       ok: true,
       snapshot: {
         version: 1,
         updatedAt: typeof parsed.updatedAt === 'number' ? parsed.updatedAt : Date.now(),
-        progress: parsed.progress as Record<string, QuestionProgress>,
-        examHistory: Array.isArray(parsed.examHistory) ? parsed.examHistory : [],
+        progress: sanitizedProgress,
+        examHistory: validExams,
         preferences: {
           ...EMPTY_SNAPSHOT.preferences,
-          ...(parsed.preferences ?? {}),
+          ...(parsed.preferences && typeof parsed.preferences === 'object' ? parsed.preferences : {}),
         },
       },
     };
@@ -165,11 +224,14 @@ export function mergeSnapshots(
     .sort((a, b) => b.createdAt - a.createdAt)
     .slice(0, 50);
 
+  const isCompactIncoming = incoming.preferences?.errataRepoUrl === COMPACT_PREFS_SENTINEL;
   return {
     version: 1,
     updatedAt: Date.now(),
     progress: mergedProgress,
     examHistory: mergedExams,
-    preferences: { ...current.preferences, ...incoming.preferences },
+    preferences: isCompactIncoming
+      ? current.preferences
+      : { ...current.preferences, ...incoming.preferences },
   };
 }

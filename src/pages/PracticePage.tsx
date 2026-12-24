@@ -1,6 +1,6 @@
 import { ArrowLeft, AlertCircle, Grid, Home, Search } from 'lucide-react';
-import { useEffect, useMemo, useState } from 'react';
-import { Link, useNavigate, useParams } from 'react-router-dom';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { QuestionWorkspace } from '../components/QuestionWorkspace';
 import { isDueForReview } from '../engine/srs';
 import { useBank } from '../hooks/useBank';
@@ -11,12 +11,51 @@ export type PracticeMode = 'paper' | 'topic' | 'single' | 'review';
 
 export function PracticePage({ mode }: { mode: PracticeMode }) {
   const { paperId, topicId, questionId, reviewType } = useParams();
+  const [searchParams] = useSearchParams();
+  const reviewTopicFilter = searchParams.get('topic') ?? 'all';
   const { questions, byId, byPaper, byTopic, paperById, topicById } = useBank();
-  const { snapshot } = useProgress();
+  const { snapshot, loading } = useProgress();
   const navigate = useNavigate();
 
   const [currentIndex, setCurrentIndex] = useState(0);
   const [showNavGrid, setShowNavGrid] = useState(false);
+
+  // Freeze review queue IDs on session entry so rating/answering doesn't evict the active question mid-session
+  const [frozenReviewIds, setFrozenReviewIds] = useState<string[] | null>(null);
+  const frozenKeyRef = useRef<string>('');
+  const reviewKey = `${mode}:${reviewType ?? 'due'}:${reviewTopicFilter}`;
+
+  useEffect(() => {
+    if (mode !== 'review') {
+      frozenKeyRef.current = '';
+      setFrozenReviewIds(null);
+      return;
+    }
+    if (loading) return;
+    if (frozenKeyRef.current === reviewKey) return;
+    frozenKeyRef.current = reviewKey;
+
+    const now = Date.now();
+    const rt = reviewType ?? 'due';
+    let list: Question[] = [];
+    if (rt === 'due') {
+      list = questions.filter((q) => {
+        const p = snapshot.progress[q.id];
+        return p ? isDueForReview(p, now) : false;
+      });
+    } else if (rt === 'wrong') {
+      list = questions.filter((q) => snapshot.progress[q.id]?.inWrongBook);
+    } else if (rt === 'bookmarks') {
+      list = questions.filter((q) => snapshot.progress[q.id]?.bookmarked);
+    } else if (rt === 'notes') {
+      list = questions.filter((q) => (snapshot.progress[q.id]?.note ?? '').trim().length > 0);
+    }
+    if (reviewTopicFilter !== 'all') {
+      list = list.filter((q) => q.topicId === reviewTopicFilter);
+    }
+    setFrozenReviewIds(list.map((q) => q.id));
+    setCurrentIndex(0);
+  }, [loading, mode, questions, reviewKey, reviewTopicFilter, reviewType, snapshot.progress]);
 
   const session = useMemo<{ title: string; subtitle?: string; gapNote?: string | null; list: Question[] }>(() => {
     if (mode === 'paper' && paperId) {
@@ -37,26 +76,23 @@ export function PracticePage({ mode }: { mode: PracticeMode }) {
       };
     }
     if (mode === 'review') {
-      const now = Date.now();
       const rt = reviewType ?? 'due';
-      let list: Question[] = [];
-      let title = '今日到期复习';
-      if (rt === 'due') {
-        list = questions.filter((q) => {
-          const p = snapshot.progress[q.id];
-          return p ? isDueForReview(p, now) : false;
-        });
-      } else if (rt === 'wrong') {
-        title = '错题本连续重刷';
-        list = questions.filter((q) => snapshot.progress[q.id]?.inWrongBook);
-      } else if (rt === 'bookmarks') {
-        title = '收藏题连续复习';
-        list = questions.filter((q) => snapshot.progress[q.id]?.bookmarked);
-      } else if (rt === 'notes') {
-        title = '我的笔记题目';
-        list = questions.filter((q) => (snapshot.progress[q.id]?.note ?? '').trim().length > 0);
-      }
-      return { title, subtitle: `当前队列共 ${list.length} 题`, list };
+      const titleMap: Record<string, string> = {
+        due: '今日到期复习',
+        wrong: '错题本连续重刷',
+        bookmarks: '收藏题连续复习',
+        notes: '我的笔记题目',
+      };
+      const topicSuffix =
+        reviewTopicFilter !== 'all' && topicById[reviewTopicFilter]
+          ? ` · ${topicById[reviewTopicFilter].name}`
+          : '';
+      const list = (frozenReviewIds ?? []).map((id) => byId[id]).filter(Boolean);
+      return {
+        title: `${titleMap[rt] ?? '复习队列'}${topicSuffix}`,
+        subtitle: `本次固定复习队列共 ${list.length} 题（作答后保留当前题查看精讲）`,
+        list,
+      };
     }
     if (mode === 'single' && questionId) {
       const q = byId[questionId];
@@ -73,16 +109,16 @@ export function PracticePage({ mode }: { mode: PracticeMode }) {
       };
     }
     return { title: '刷题模式', list: [] };
-  }, [byId, byPaper, byTopic, mode, paperById, paperId, questionId, questions, reviewType, snapshot.progress, topicById, topicId]);
+  }, [byId, byPaper, byTopic, frozenReviewIds, mode, paperById, paperId, questionId, reviewTopicFilter, reviewType, topicById, topicId]);
 
   useEffect(() => {
     if (mode === 'single' && questionId) {
       const idx = session.list.findIndex((q) => q.id === questionId);
       setCurrentIndex(idx >= 0 ? idx : 0);
-    } else {
+    } else if (mode !== 'review') {
       setCurrentIndex(0);
     }
-  }, [mode, paperId, topicId, questionId, reviewType, session.list.length]);
+  }, [mode, paperId, topicId, questionId, session.list.length]);
 
   const currentQuestion = session.list[currentIndex];
 

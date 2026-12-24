@@ -1,6 +1,10 @@
 node_modules
 dist
 .superpowers
+tsconfig.tsbuildinfo
+data/batches/
+data/raw_parsed.json
+scripts/__pycache__/
 *.log
 .DS_Store
 Thumbs.db

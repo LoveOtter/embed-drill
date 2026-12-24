@@ -125,6 +125,7 @@ export function computeDomainScores(
     engineering: { earned: 0, total: 0 },
   };
   for (const q of questions) {
+    if (q.type === 'survey') continue;
     scores[q.domain].total += 1;
     scores[q.domain].earned += earnedById[q.id] ?? 0;
   }

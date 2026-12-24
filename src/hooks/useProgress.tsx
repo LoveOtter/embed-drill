@@ -1,4 +1,4 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { isDueForReview, scheduleNextReview } from '../engine/srs';
 import { createIndexedDbStore } from '../storage/indexedDbStore';
 import { EMPTY_SNAPSHOT, type ProgressStore } from '../storage/ProgressStore';
@@ -49,10 +49,32 @@ export function ProgressProvider({
   const [snapshot, setSnapshot] = useState<UserProgressSnapshot>(EMPTY_SNAPSHOT);
   const [loading, setLoading] = useState(true);
 
+  // Ref + serialized write queue ensure concurrent field edits never clobber each other
+  const snapshotRef = useRef<UserProgressSnapshot>(EMPTY_SNAPSHOT);
+  const writeQueueRef = useRef<Promise<void>>(Promise.resolve());
+
+  const enqueueMutation = useCallback(
+    (
+      updater: (cur: UserProgressSnapshot) => UserProgressSnapshot,
+      persist: (next: UserProgressSnapshot) => Promise<unknown>
+    ): Promise<void> => {
+      const next = updater(snapshotRef.current);
+      snapshotRef.current = next;
+      setSnapshot(next);
+      const task = writeQueueRef.current.then(async () => {
+        await persist(next);
+      });
+      writeQueueRef.current = task.catch(() => {});
+      return task;
+    },
+    []
+  );
+
   useEffect(() => {
     let active = true;
     store.loadSnapshot().then((loaded) => {
       if (active) {
+        snapshotRef.current = loaded;
         setSnapshot(loaded);
         setLoading(false);
       }
@@ -64,44 +86,61 @@ export function ProgressProvider({
 
   const upsertField = useCallback(
     async (questionId: string, patch: Partial<QuestionProgress>) => {
-      const existing = snapshot.progress[questionId];
-      const base: QuestionProgress = existing ?? {
-        questionId,
-        mastery: 'unknown',
-        attempts: 0,
-        correctCount: 0,
-        streak: 0,
-        inWrongBook: false,
-        bookmarked: false,
-        lastPracticedAt: 0,
-        nextReviewAt: 0,
-      };
-      const updated: QuestionProgress = { ...base, ...patch, questionId };
-      const next = await store.saveQuestionProgress(updated);
-      setSnapshot(next);
+      let updatedRec: QuestionProgress | null = null;
+      await enqueueMutation(
+        (cur) => {
+          const existing = cur.progress[questionId];
+          const base: QuestionProgress = existing ?? {
+            questionId,
+            mastery: 'unknown',
+            attempts: 0,
+            correctCount: 0,
+            streak: 0,
+            inWrongBook: false,
+            bookmarked: false,
+            lastPracticedAt: 0,
+            nextReviewAt: 0,
+          };
+          updatedRec = { ...base, ...patch, questionId };
+          return {
+            ...cur,
+            updatedAt: Date.now(),
+            progress: { ...cur.progress, [questionId]: updatedRec },
+          };
+        },
+        () => store.saveQuestionProgress(updatedRec!)
+      );
     },
-    [snapshot.progress, store]
+    [enqueueMutation, store]
   );
 
   const rateQuestion = useCallback(
     async (questionId: string, rating: MasteryLevel, extra?: Partial<QuestionProgress>) => {
-      const prev = snapshot.progress[questionId];
-      const scheduled = scheduleNextReview(prev, rating, Date.now(), {
-        ...extra,
-        questionId,
-      });
-      const next = await store.saveQuestionProgress(scheduled);
-      setSnapshot(next);
+      let scheduledRec: QuestionProgress | null = null;
+      await enqueueMutation(
+        (cur) => {
+          scheduledRec = scheduleNextReview(cur.progress[questionId], rating, Date.now(), {
+            ...extra,
+            questionId,
+          });
+          return {
+            ...cur,
+            updatedAt: Date.now(),
+            progress: { ...cur.progress, [questionId]: scheduledRec },
+          };
+        },
+        () => store.saveQuestionProgress(scheduledRec!)
+      );
     },
-    [snapshot.progress, store]
+    [enqueueMutation, store]
   );
 
   const toggleBookmark = useCallback(
     async (questionId: string) => {
-      const cur = snapshot.progress[questionId]?.bookmarked ?? false;
-      await upsertField(questionId, { bookmarked: !cur });
+      const curBm = snapshotRef.current.progress[questionId]?.bookmarked ?? false;
+      await upsertField(questionId, { bookmarked: !curBm });
     },
-    [snapshot.progress, upsertField]
+    [upsertField]
   );
 
   const saveNote = useCallback(
@@ -127,67 +166,93 @@ export function ProgressProvider({
 
   const markSurveyDone = useCallback(
     async (questionId: string, selected?: string[]) => {
+      const prevAttempts = snapshotRef.current.progress[questionId]?.attempts ?? 0;
       await upsertField(questionId, {
         mastery: 'mastered',
-        attempts: Math.max(1, (snapshot.progress[questionId]?.attempts ?? 0) + 1),
+        attempts: Math.max(1, prevAttempts + 1),
         inWrongBook: false,
         lastChoice: selected,
         lastPracticedAt: Date.now(),
         nextReviewAt: Date.now() + 365 * 24 * 60 * 60 * 1000,
       });
     },
-    [snapshot.progress, upsertField]
+    [upsertField]
   );
 
   const addExamRecord = useCallback(
     async (record: ExamRecord) => {
-      const next = await store.appendExamRecord(record);
-      setSnapshot(next);
+      await enqueueMutation(
+        (cur) => {
+          const idx = cur.examHistory.findIndex((e) => e.id === record.id);
+          const nextHistory =
+            idx >= 0
+              ? cur.examHistory.map((e, i) => (i === idx ? record : e))
+              : [record, ...cur.examHistory].slice(0, 50);
+          return { ...cur, updatedAt: Date.now(), examHistory: nextHistory };
+        },
+        () => store.appendExamRecord(record)
+      );
     },
-    [store]
+    [enqueueMutation, store]
   );
 
   const addBatchToWrongBook = useCallback(
     async (questionIds: string[]) => {
-      const now = Date.now();
-      const nextProgress = { ...snapshot.progress };
-      for (const qid of questionIds) {
-        nextProgress[qid] = scheduleNextReview(nextProgress[qid], 'unknown', now, {
-          questionId: qid,
-          inWrongBook: true,
-        });
-      }
-      const nextSnap: UserProgressSnapshot = {
-        ...snapshot,
-        updatedAt: now,
-        progress: nextProgress,
-      };
-      await store.saveSnapshot(nextSnap);
-      setSnapshot(nextSnap);
+      await enqueueMutation(
+        (cur) => {
+          const now = Date.now();
+          const nextProgress = { ...cur.progress };
+          for (const qid of questionIds) {
+            nextProgress[qid] = scheduleNextReview(nextProgress[qid], 'unknown', now, {
+              questionId: qid,
+              inWrongBook: true,
+            });
+          }
+          return { ...cur, updatedAt: now, progress: nextProgress };
+        },
+        (next) => store.saveSnapshot(next)
+      );
     },
-    [snapshot, store]
+    [enqueueMutation, store]
   );
 
   const updatePreferences = useCallback(
     async (patch: Partial<UserPreferences>) => {
-      const next = await store.updatePreferences(patch);
-      setSnapshot(next);
+      await enqueueMutation(
+        (cur) => ({
+          ...cur,
+          updatedAt: Date.now(),
+          preferences: { ...cur.preferences, ...patch },
+        }),
+        () => store.updatePreferences(patch)
+      );
     },
-    [store]
+    [enqueueMutation, store]
   );
 
   const importSnapshot = useCallback(
     async (incoming: UserProgressSnapshot, mode: 'merge' | 'overwrite') => {
-      const next = mode === 'merge' ? mergeSnapshots(snapshot, incoming) : incoming;
-      await store.saveSnapshot(next);
-      setSnapshot(next);
+      await enqueueMutation(
+        (cur) => {
+          if (mode === 'merge') return mergeSnapshots(cur, incoming);
+          const preservePrefs = incoming.preferences?.errataRepoUrl === '__COMPACT_NO_PREFS__';
+          return {
+            ...incoming,
+            updatedAt: Date.now(),
+            preferences: preservePrefs ? cur.preferences : incoming.preferences,
+          };
+        },
+        (next) => store.saveSnapshot(next)
+      );
     },
-    [snapshot, store]
+    [enqueueMutation, store]
   );
 
   const clearAll = useCallback(async () => {
-    const fresh = await store.clearAll();
+    const fresh: UserProgressSnapshot = { ...EMPTY_SNAPSHOT, progress: {}, examHistory: [], updatedAt: Date.now() };
+    snapshotRef.current = fresh;
     setSnapshot(fresh);
+    await store.clearAll();
   }, [store]);
 
   const metrics = useMemo(() => {

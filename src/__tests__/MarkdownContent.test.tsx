@@ -27,4 +27,15 @@ describe('MarkdownContent', () => {
     expect(container.querySelector('.katex')).not.toBeNull();
     expect(container.textContent).not.toContain('$V_1');
   });
+
+  it('renders question 12-02 derivation formula without KaTeX parse errors (Important #3)', async () => {
+    const qData = (await import('../../data/questions.json')).default as Array<{
+      id: string;
+      explanation: { derivation: string };
+    }>;
+    const q1202 = qData.find((q) => q.id === '12-02');
+    expect(q1202).toBeDefined();
+    const { container } = render(<MarkdownContent content={q1202!.explanation.derivation} />);
+    expect(container.querySelector('.katex-error')).toBeNull();
+  });
 });

@@ -14,7 +14,7 @@ import {
   Sparkles,
   Wrench,
 } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { MasteryLevel, Question, QuestionProgress } from '../types/question';
 import { MarkdownContent } from './MarkdownContent';
 
@@ -45,10 +45,42 @@ export function ExplanationPanel({
 }: ExplanationPanelProps) {
   const [note, setNote] = useState(progress?.note ?? '');
   const [copiedMode, setCopiedMode] = useState<'link' | 'md' | 'errata' | null>(null);
+  const noteTimerRef = useRef<number | null>(null);
+  const latestNoteRef = useRef(note);
+  const onSaveNoteRef = useRef(onSaveNote);
+  onSaveNoteRef.current = onSaveNote;
 
   useEffect(() => {
-    setNote(progress?.note ?? '');
-  }, [question.id, progress?.note]);
+    const next = progress?.note ?? '';
+    setNote(next);
+    latestNoteRef.current = next;
+    return () => {
+      if (noteTimerRef.current !== null) {
+        window.clearTimeout(noteTimerRef.current);
+        noteTimerRef.current = null;
+        onSaveNoteRef.current(latestNoteRef.current);
+      }
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [question.id]);
+
+  const handleNoteChange = (val: string) => {
+    setNote(val);
+    latestNoteRef.current = val;
+    if (noteTimerRef.current !== null) window.clearTimeout(noteTimerRef.current);
+    noteTimerRef.current = window.setTimeout(() => {
+      noteTimerRef.current = null;
+      onSaveNoteRef.current(val);
+    }, 300);
+  };
+
+  const flushNote = () => {
+    if (noteTimerRef.current !== null) {
+      window.clearTimeout(noteTimerRef.current);
+      noteTimerRef.current = null;
+      onSaveNoteRef.current(latestNoteRef.current);
+    }
+  };
 
   const checked = new Set(progress?.checkedKeyPoints ?? []);
   const togglePoint = (idx: number) => {
@@ -345,10 +377,8 @@ export function ExplanationPanel({
         </div>
         <textarea
           value={note}
-          onChange={(e) => {
-            setNote(e.target.value);
-            onSaveNote(e.target.value);
-          }}
+          onChange={(e) => handleNoteChange(e.target.value)}
+          onBlur={flushNote}
           rows={2}
           placeholder="记录你的易错点、口诀、芯片手册页码或面试话术..."
           className="w-full resize-y rounded-lg border border-[var(--border-silk)] bg-[var(--bg-elevated)] px-3 py-2 text-sm text-[var(--ink-primary)] outline-none focus:border-[var(--accent)]"

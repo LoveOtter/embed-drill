@@ -51,7 +51,7 @@ export function ReviewPage() {
           </div>
           {currentList.length > 0 && (
             <Link
-              to={`/review/${tab}`}
+              to={topicFilter !== 'all' ? `/review/${tab}?topic=${encodeURIComponent(topicFilter)}` : `/review/${tab}`}
               className="inline-flex items-center gap-1.5 rounded-xl bg-[var(--accent)] px-4 py-2 text-sm font-semibold text-white hover:bg-[var(--accent-hover)]"
             >
               <Play className="h-4 w-4 fill-current" />

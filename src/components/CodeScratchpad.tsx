@@ -1,5 +1,5 @@
 import { Code2, Columns2, Copy, Check, RotateCcw } from 'lucide-react';
-import { useEffect, useState, type KeyboardEvent } from 'react';
+import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { MarkdownContent } from './MarkdownContent';
 
 interface CodeScratchpadProps {
@@ -20,16 +20,43 @@ export function CodeScratchpad({
   const [code, setCode] = useState(initialCode);
   const [splitCompare, setSplitCompare] = useState(true);
   const [copied, setCopied] = useState(false);
+  const timerRef = useRef<number | null>(null);
+  const latestRef = useRef(code);
+  const onChangeRef = useRef(onChange);
+  onChangeRef.current = onChange;
 
+  // Reset only when navigating to a different question (never overwrite mid-typing echoes)
   useEffect(() => {
     setCode(initialCode);
-  }, [questionId, initialCode]);
+    latestRef.current = initialCode;
+    return () => {
+      if (timerRef.current !== null) {
+        window.clearTimeout(timerRef.current);
+        timerRef.current = null;
+        onChangeRef.current(latestRef.current);
+      }
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [questionId]);
 
   const lines = Math.max(8, code.split('\n').length);
 
   const handleChange = (val: string) => {
     setCode(val);
-    onChange(val);
+    latestRef.current = val;
+    if (timerRef.current !== null) window.clearTimeout(timerRef.current);
+    timerRef.current = window.setTimeout(() => {
+      timerRef.current = null;
+      onChangeRef.current(val);
+    }, 300);
+  };
+
+  const flushNow = () => {
+    if (timerRef.current !== null) {
+      window.clearTimeout(timerRef.current);
+      timerRef.current = null;
+      onChangeRef.current(latestRef.current);
+    }
   };
 
   const handleKeyDown = (e: KeyboardEvent<HTMLTextAreaElement>) => {
@@ -111,6 +138,7 @@ export function CodeScratchpad({
             <textarea
               value={code}
               onChange={(e) => handleChange(e.target.value)}
+              onBlur={flushNow}
               onKeyDown={handleKeyDown}
               spellCheck={false}
               rows={Math.min(18, Math.max(8, lines))}

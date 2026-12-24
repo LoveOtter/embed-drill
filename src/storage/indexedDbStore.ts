@@ -88,10 +88,15 @@ export function createIndexedDbStore(): ProgressStore {
 
     async appendExamRecord(record: ExamRecord) {
       const current = await ensureLoaded();
+      const idx = current.examHistory.findIndex((e) => e.id === record.id);
+      const nextHistory =
+        idx >= 0
+          ? current.examHistory.map((e, i) => (i === idx ? record : e))
+          : [record, ...current.examHistory].slice(0, 50);
       const next: UserProgressSnapshot = {
         ...current,
         updatedAt: Date.now(),
-        examHistory: [record, ...current.examHistory].slice(0, 50),
+        examHistory: nextHistory,
       };
       cache = next;
       await writeRaw(next);
