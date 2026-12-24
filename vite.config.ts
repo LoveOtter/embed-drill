@@ -5,6 +5,25 @@ import { VitePWA } from 'vite-plugin-pwa';
 
 export default defineConfig({
   base: './',
+  build: {
+    chunkSizeWarningLimit: 1200,
+    rollupOptions: {
+      output: {
+        manualChunks(id) {
+          if (id.includes('data/questions.json') || id.includes('data/audit-report.json')) {
+            return 'bank-data';
+          }
+          if (id.includes('node_modules/katex') || id.includes('node_modules/highlight.js') || id.includes('node_modules/marked') || id.includes('node_modules/dompurify')) {
+            return 'vendor-render';
+          }
+          if (id.includes('node_modules/react') || id.includes('node_modules/lucide-react')) {
+            return 'vendor-react';
+          }
+          return undefined;
+        },
+      },
+    },
+  },
   plugins: [
     react(),
     tailwindcss(),
