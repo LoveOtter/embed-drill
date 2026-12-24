@@ -1,0 +1,2572 @@
+{
+  "generatedAt": "2026-12-24 11:39",
+  "totalQuestions": 315,
+  "totalPapers": 26,
+  "totalImages": 323,
+  "counts": {
+    "fixed": 70,
+    "expanded": 236,
+    "verified": 9,
+    "controversy": 43
+  },
+  "conventions": [
+    "默认按 ISO C17、8 位字节（CHAR_BIT == 8）、常见 32 位小端嵌入式平台（如 ARM Cortex-M）讨论；涉及 C++17、64 位或 C51 存储区的题目在核心结论中显式标注。",
+    "所有代码输出、位运算、指针偏移、结构体对齐与电路数值题均经独立推演或 GCC/Python 验算复核。",
+    "保留原卷完整性：对原卷因拍照裁切或页码缺失的题/选项绝不臆造，统一归档于原卷缺口清单与争议徽章中。",
+    "原卷上的手写批注来自历年考生，不作为标准答案依据；与审核结论冲突时以四段式精讲为准。"
+  ],
+  "gaps": [
+    {
+      "paperId": "16",
+      "title": "第 16 套　软件基础与约瑟夫问题",
+      "note": "原卷未见第 19～23 题（未补造）"
+    },
+    {
+      "paperId": "19",
+      "title": "第 19 套　C 语言简答",
+      "note": "原卷未见第 7 题，且第 9 题右侧裁切"
+    },
+    {
+      "paperId": "21",
+      "title": "第 21 套　KOTEI · 嵌入式编程",
+      "note": "原卷只见第 19、20 题（1～18 题缺失）"
+    },
+    {
+      "paperId": "22",
+      "title": "第 22 套　在线笔试截图",
+      "note": "原卷仅 16 张截图（缺平台第 1 题；第 12、13 题选项不全）"
+    },
+    {
+      "paperId": "23",
+      "title": "第 23 套　嵌入式软件工程师",
+      "note": "原卷未见第 11 题（未补造）"
+    },
+    {
+      "paperId": "24",
+      "title": "第 24 套　C 语言选择与编程",
+      "note": "第 4 题 D 项右端裁切；第 11 题无 C17 合法解"
+    }
+  ],
+  "items": [
+    {
+      "id": "01-01",
+      "paperId": "01",
+      "title": "语言经历",
+      "status": "expanded",
+      "summary": "保持 survey 题型，扩充 A-H 八个选项在嵌入式场景下的工程定位解析，补齐熟练度分级推导、踩坑与面试延伸。",
+      "controversyKind": null
+    },
+    {
+      "id": "01-02",
+      "paperId": "01",
+      "title": "测试工具",
+      "status": "expanded",
+      "summary": "补充量产测试工具五层闭环架构、典型协议与阈值示例、串口粘包/超时踩坑及多工位产测面试延伸。",
+      "controversyKind": null
+    },
+    {
+      "id": "01-03",
+      "paperId": "01",
+      "title": "版本管理",
+      "status": "expanded",
+      "summary": "保持 survey 题型，扩充 SVN/Git 工程对比、固件版本追溯方法（git describe/tag）与忽略构建产物等最佳实践。",
+      "controversyKind": null
+    },
+    {
+      "id": "01-04",
+      "paperId": "01",
+      "title": "代码规模",
+      "status": "expanded",
+      "summary": "保持 survey 题型，补充 cloc/git 统计口径、选项区间重叠提醒与模块化架构延伸问题。",
+      "controversyKind": null
+    },
+    {
+      "id": "01-05",
+      "paperId": "01",
+      "title": "易变访问",
+      "status": "expanded",
+      "summary": "核验单选答案 B 与 standard_diff 争议说明，补充 C17 §6.7.3 语义、-O2 反汇编行为推导、非原子性及内存屏障边界。",
+      "controversyKind": "standard_diff"
+    },
+    {
+      "id": "01-06",
+      "paperId": "01",
+      "title": "跨文件调用",
+      "status": "expanded",
+      "summary": "补充编译/链接两阶段符号解析机制、C17 无参原型 `(void)` 规范、多文件参考代码及 C/C++ 混合链接追问。",
+      "controversyKind": null
+    },
+    {
+      "id": "01-07",
+      "paperId": "01",
+      "title": "typedef与回调",
+      "status": "expanded",
+      "summary": "补充结构体标签自引用优势、函数指针优先级拆解、typedef 与 #define 差异及嵌入式回调参考代码。",
+      "controversyKind": null
+    },
+    {
+      "id": "01-08",
+      "paperId": "01",
+      "title": "头文件变量",
+      "status": "expanded",
+      "summary": "补充 C17 试探性定义与 GCC 10+ `-fno-common` 链接行为对比表、static 副本陷阱及规范 extern 参考代码。",
+      "controversyKind": null
+    },
+    {
+      "id": "01-09",
+      "paperId": "01",
+      "title": "静态局部量",
+      "status": "expanded",
+      "summary": "补充五维对比表、C17 §6.2.4 存储期与常量初始化限制、不可重入性踩坑及大缓冲区栈/静态权衡延伸。",
+      "controversyKind": null
+    },
+    {
+      "id": "01-10",
+      "paperId": "01",
+      "title": "动态数组",
+      "status": "fixed",
+      "summary": "将题型由 short_answer 修正为 coding；补充 C17 不强转 void* 原则、calloc 对比、嵌入式堆碎片踩坑与完整参考代码。",
+      "controversyKind": null
+    },
+    {
+      "id": "01-11",
+      "paperId": "01",
+      "title": "指针宽度",
+      "status": "fixed",
+      "summary": "将误标的 code_output 修正为 short_answer（原卷为概念简答而非 stdout 题）；补充 C17 §6.2.5 指针表示规范、步长对比及字寻址架构边界。",
+      "controversyKind": null
+    },
+    {
+      "id": "01-12",
+      "paperId": "01",
+      "title": "抢占与轮转",
+      "status": "expanded",
+      "summary": "补充抢占/时间片/协作三种调度配置、ISR 唤醒与 PendSV 切换全过程、高优先级饿死与优先级反转踩坑。",
+      "controversyKind": null
+    },
+    {
+      "id": "01-13",
+      "paperId": "01",
+      "title": "死锁预防",
+      "status": "expanded",
+      "summary": "系统补全 Coffman 四条件与对应破坏手段、明确区分预防与避免、补充单任务自死锁与异常分支漏解锁陷阱。",
+      "controversyKind": null
+    },
+    {
+      "id": "01-14",
+      "paperId": "01",
+      "title": "芯片简介",
+      "status": "expanded",
+      "summary": "补充逐短语术语拆解、常见错译点（transceiver/peripherals/SoC）及 nRF5340 双核硬件架构延伸。",
+      "controversyKind": null
+    },
+    {
+      "id": "01-15",
+      "paperId": "01",
+      "title": "三种串行接口",
+      "status": "expanded",
+      "summary": "补全 UART/I²C/SPI 六维对比表、TWI 名称由来、三大总线经典硬件/协议踩坑及线与仲裁等延伸。",
+      "controversyKind": null
+    },
+    {
+      "id": "01-16",
+      "paperId": "01",
+      "title": "直接存储器访问",
+      "status": "expanded",
+      "summary": "补充 ADC 1 MSPS 量化对比、Ping-Pong 双缓冲机制、Cortex-M7 D-Cache 一致性、CCM/DTCM 不可达陷阱及 UART IDLE+DMA 延伸。",
+      "controversyKind": null
+    },
+    {
+      "id": "01-17",
+      "paperId": "01",
+      "title": "原地反转",
+      "status": "expanded",
+      "summary": "补充入口防御（NULL 与 n<2 防 size_t 下溢）、C 字符串封装、字面量只读与异或清零陷阱，已通过 gcc -std=c17 验证。",
+      "controversyKind": null
+    },
+    {
+      "id": "02-01",
+      "paperId": "02",
+      "title": "按键和LED接线",
+      "status": "fixed",
+      "summary": "将误标的 coding 修正为 circuit 并移除非 C 代码的 referenceCode；补充 8051 灌电流原因、限流电阻与上拉电阻量化计算。",
+      "controversyKind": null
+    },
+    {
+      "id": "02-02",
+      "paperId": "02",
+      "title": "长短按流程",
+      "status": "fixed",
+      "summary": "将误标的 coding 修正为 short_answer 并移除非 C 的 referenceCode；核对原图发现“每秒一次（亮一秒灭一秒）”矛盾并新增 exam_typo 争议标注。",
+      "controversyKind": "exam_typo"
+    },
+    {
+      "id": "02-03",
+      "paperId": "02",
+      "title": "毫秒扫描程序",
+      "status": "fixed",
+      "summary": "重构为标准 C17 三态 FSM（分离扫描与灯控、消除隐式全局耦合、参数化闪烁周期并标注原卷周期歧义），经 gcc -std=c17 边界单元测试全通过。",
+      "controversyKind": "exam_typo"
+    },
+    {
+      "id": "03-01",
+      "paperId": "03",
+      "title": "三态扫描",
+      "status": "fixed",
+      "summary": "将误标的 coding 修正为 circuit，修复原 shortAnswer 末尾截断问题，移除非 C 的 referenceCode，补充四边环防 2-LED 偷亮压降分析与 standard_diff 说明。",
+      "controversyKind": "standard_diff"
+    },
+    {
+      "id": "03-02",
+      "paperId": "03",
+      "title": "封装选型",
+      "status": "expanded",
+      "summary": "补充 R/C/L 封装选型的量化物理公式、典型贴片功率/耐压梯度、MLCC 直流偏压降容与电感双电流参数。",
+      "controversyKind": null
+    },
+    {
+      "id": "03-03",
+      "paperId": "03",
+      "title": "复位原理",
+      "status": "expanded",
+      "summary": "补充 IWDG/WWDG/外部 WDT 三类架构对比、LSI 独立时钟与 EWI 现场保存机制，强调严禁定时 ISR 盲目喂狗。",
+      "controversyKind": null
+    },
+    {
+      "id": "03-04",
+      "paperId": "03",
+      "title": "MOS管识图",
+      "status": "expanded",
+      "summary": "高清复核原图 03-04.webp：确认 D 在上/S 在下、三段虚线沟道、向右背离栅极箭头与 D→S 体二极管，补全四步识图法与防反接延伸。",
+      "controversyKind": null
+    },
+    {
+      "id": "03-05",
+      "paperId": "03",
+      "title": "结构体与联合体",
+      "status": "expanded",
+      "summary": "补充 32 位平台具体字节布局对比、C17 脚注 95 与 C++ 类型双关标准差异、padding 字节比较陷阱及 packed 对齐追问。",
+      "controversyKind": null
+    },
+    {
+      "id": "03-06",
+      "paperId": "03",
+      "title": "RAM与ROM",
+      "status": "expanded",
+      "summary": "补充 SRAM/DRAM/NOR Flash/EEPROM 细分对比表、Reset_Handler 启动搬运流程、忘加 const 浪费双份空间及 IAP SRAM 运行追问。",
+      "controversyKind": null
+    },
+    {
+      "id": "04-01",
+      "paperId": "04",
+      "title": "双阶段超时与喂狗窗口",
+      "status": "fixed",
+      "summary": "复核原图 04-01.webp；修复原代码缺少真实下降沿判定（常低电平漏洞）、未显式初始化起始时刻及缺少自身 IWDG 刷新主循环的问题，经 gcc -std=c17 边界与回绕测试通过。",
+      "controversyKind": "standard_diff"
+    },
+    {
+      "id": "05-01",
+      "paperId": "05",
+      "title": "一年秒数",
+      "status": "fixed",
+      "summary": "将题型由 short_answer 统一修正为 coding（与 06-06 一致）；补充 C17 §5.2.4.2.1 最小位宽推导、末尾强转陷阱与 _Static_assert 参考代码。",
+      "controversyKind": null
+    },
+    {
+      "id": "05-02",
+      "paperId": "05",
+      "title": "MAX宏",
+      "status": "fixed",
+      "summary": "将题型由 short_answer 修正为 coding；补充三层括号缺失的具体展开反例、有/无符号混比陷阱及 C17 inline / Linux 内核 MAX_SAFE 参考代码。",
+      "controversyKind": null
+    },
+    {
+      "id": "05-03",
+      "paperId": "05",
+      "title": "主循环",
+      "status": "expanded",
+      "summary": "补充 for(;;) vs while(1) 告警与汇编对比、C17 §6.8.5 §6 常量条件死循环豁免条款及裸机 main() 返回后果延伸。",
+      "controversyKind": null
+    },
+    {
+      "id": "05-04",
+      "paperId": "05",
+      "title": "八种声明",
+      "status": "expanded",
+      "summary": "逐条验证 8 种声明均通过 gcc -std=c17 -pedantic 编译检查；补充右左法则拆解、sizeof 与指针步长差异及 typedef 工程写法。",
+      "controversyKind": null
+    },
+    {
+      "id": "05-05",
+      "paperId": "05",
+      "title": "static",
+      "status": "expanded",
+      "summary": "补齐 C17 全部三种 static 用法（含数组形参 [static N]）、编译器内联/DCE 收益及头文件副本/可重入性陷阱。",
+      "controversyKind": null
+    },
+    {
+      "id": "05-06",
+      "paperId": "05",
+      "title": "置位与清位",
+      "status": "fixed",
+      "summary": "将题型由 short_answer 修正为 coding；补充二进制掩码推演、C17 §6.5.7 有符号左移 UB、W1C 寄存器禁止 |= 及 BSRR 原子操作延伸。",
+      "controversyKind": null
+    },
+    {
+      "id": "05-07",
+      "paperId": "05",
+      "title": "有符号与无符号",
+      "status": "fixed",
+      "summary": "补充 acceptedTextAnswers 列表，修复原 shortAnswer 中 `UINT\\_MAX` 转义残留，经 gcc -std=c17 验证，并补全 16/32 位推导及 uint16_t 整数提升反转陷阱。",
+      "controversyKind": null
+    },
+    {
+      "id": "05-08",
+      "paperId": "05",
+      "title": "类型别名",
+      "status": "fixed",
+      "summary": "复核原图 05-08.webp 并发现原卷 `typedef char s8` 在 ARM 平台默认无符号的严重隐患，新增 exam_typo 争议标注并清理 shortAnswer 转义符。",
+      "controversyKind": "exam_typo"
+    },
+    {
+      "id": "05-09",
+      "paperId": "05",
+      "title": "头文件保护",
+      "status": "expanded",
+      "summary": "补充菱形包含展开追踪、C17 §7.1.3 保留标识符命名禁忌、跨 TU 无效提醒及 #pragma once 对比。",
+      "controversyKind": null
+    },
+    {
+      "id": "05-10",
+      "paperId": "05",
+      "title": "包含路径",
+      "status": "fixed",
+      "summary": "复核原图 05-10.webp 确认 `<filename.h>` 漏印，新增 exam_typo 争议标注；补充 C17 §6.10.2 规范、GCC 搜索链与同名遮蔽陷阱。",
+      "controversyKind": "exam_typo"
+    },
+    {
+      "id": "05-11",
+      "paperId": "05",
+      "title": "switch类型",
+      "status": "expanded",
+      "summary": "补充 C17 §6.8.4.2 整型约束全集、ARM 跳转表底层原理、C17 中 const int 不能作 case 标签及 case 下变量声明等经典坑点。",
+      "controversyKind": null
+    },
+    {
+      "id": "05-12",
+      "paperId": "05",
+      "title": "C51存储区",
+      "status": "fixed",
+      "summary": "修复原 shortAnswer 末尾缺句号截断；补充六区完整寻址对比表、8052 高 128 B 与 SFR 同址区分原理、3 字节通用指针陷阱及 SMALL/LARGE 模型选型建议。",
+      "controversyKind": null
+    },
+    {
+      "id": "06-01",
+      "paperId": "06",
+      "title": "头文件保护",
+      "status": "expanded",
+      "summary": "补充完整头文件模板、循环包含与菱形包含展开机制、C17 §7.1.3 宏命名规范及头文件自包含原则延伸。",
+      "controversyKind": null
+    },
+    {
+      "id": "06-02",
+      "paperId": "06",
+      "title": "中断向量",
+      "status": "expanded",
+      "summary": "补充 Cortex-M 向量表偏移/硬件自动压栈机制、8051 `interrupt` 关键字对比、忘清标志引发中断风暴陷阱及 Bootloader VTOR 重映射延伸。",
+      "controversyKind": null
+    },
+    {
+      "id": "06-03",
+      "paperId": "06",
+      "title": "static",
+      "status": "expanded",
+      "summary": "补充目标文件本地符号（.o）、C99/C17 [static N] 形参语义、不可重入与常量初始化限制及 Flash 体积优化延伸。",
+      "controversyKind": null
+    },
+    {
+      "id": "06-04",
+      "paperId": "06",
+      "title": "volatile",
+      "status": "expanded",
+      "summary": "补充三个完整 C17 代码实例、volatile 指针修饰位置易错点、非原子性与 D-Cache 边界及 const volatile 追问。",
+      "controversyKind": null
+    },
+    {
+      "id": "06-05",
+      "paperId": "06",
+      "title": "运算符优先级",
+      "status": "expanded",
+      "summary": "补全 C17 §6.5 六级优先级与结合性对照表、组合式语法树拆解、位运算与 == 经典坑、未定序 UB 及 *dst++ 追问。",
+      "controversyKind": null
+    },
+    {
+      "id": "06-06",
+      "paperId": "06",
+      "title": "一年秒数",
+      "status": "expanded",
+      "summary": "补充 C17 整型最小位宽推导、编译期常量折叠说明、四种常见失分点、_Static_assert 验证代码及 Y2038 延伸。",
+      "controversyKind": null
+    },
+    {
+      "id": "06-07",
+      "paperId": "06",
+      "title": "首地址",
+      "status": "fixed",
+      "summary": "修复原 shortAnswer 末尾截断（缺失 `);` 验证），补充 standard_diff 争议说明、`a` 与 `&a` 步长辨析及标准 C17 参考代码。",
+      "controversyKind": "standard_diff"
+    },
+    {
+      "id": "06-08",
+      "paperId": "06",
+      "title": "判零",
+      "status": "expanded",
+      "summary": "补充四大类型完整 C17 参考代码、TRUE 非 1 陷阱、FLT_EPSILON 误用与 NaN 边界及尤达表达式规范讨论。",
+      "controversyKind": null
+    },
+    {
+      "id": "06-09",
+      "paperId": "06",
+      "title": "三种死循环",
+      "status": "expanded",
+      "summary": "补充三种标准死循环完整代码、while(1); 误加分号灾难陷阱、HardFault 断点调试及 FreeRTOS 任务不可直接 return 延伸。",
+      "controversyKind": null
+    },
+    {
+      "id": "06-10",
+      "paperId": "06",
+      "title": "二次方程",
+      "status": "fixed",
+      "summary": "升级原代码：显式分离重根分支、引入防有效数字抵消的 Citardauq 公式与 eps 容差保护，已通过 gcc -std=c17 -lm 单元测试验证。",
+      "controversyKind": null
+    },
+    {
+      "id": "06-11",
+      "paperId": "06",
+      "title": "插入排序",
+      "status": "expanded",
+      "summary": "重构为防 size_t 下溢的通用 C17 插入排序 + `a[static 100]` 封装，经 gcc -std=c17 测试含 `UINT32_MAX` 边界值通过，补充 qsort 相减溢出陷阱。",
+      "controversyKind": null
+    },
+    {
+      "id": "07-01",
+      "paperId": "07",
+      "title": "预编译",
+      "status": "expanded",
+      "summary": "补充 C17 四阶段构建管线、预处理与 PCH 的适用边界、`gcc -E` 排查手段及高频面试追问。",
+      "controversyKind": null
+    },
+    {
+      "id": "07-02",
+      "paperId": "07",
+      "title": "常量指针与指针常量",
+      "status": "expanded",
+      "summary": "补充真值对照表、C17 编译行为示例，以及 `typedef` 展开陷阱与 `char **` 到 `const char **` 的安全边界。",
+      "controversyKind": null
+    },
+    {
+      "id": "07-03",
+      "paperId": "07",
+      "title": "数组退化",
+      "status": "fixed",
+      "summary": "修复原 `shortAnswer` 截断问题，对照原卷 `07-03.webp` 补全代码题干、四处缺陷轨迹及 C17 规范参考实现。",
+      "controversyKind": null
+    },
+    {
+      "id": "07-04",
+      "paperId": "07",
+      "title": "单字节缓冲区",
+      "status": "expanded",
+      "summary": "补充栈越界字节核算、格式化字符串安全隐患、`strncpy` 不补 `'\\0'` 的常见坑点及安全参考代码。",
+      "controversyKind": null
+    },
+    {
+      "id": "07-05",
+      "paperId": "07",
+      "title": "字符串字面量",
+      "status": "expanded",
+      "summary": "补充 `.rodata`/Flash 内存布局图示、C17 与 C++11 字面量类型差异、字符串池化风险及 MCU 异常表现。",
+      "controversyKind": null
+    },
+    {
+      "id": "07-06",
+      "paperId": "07",
+      "title": "MIN宏",
+      "status": "fixed",
+      "summary": "将题型从 `short_answer` 精准修正为 `coding`，补充括号反例推导、重复求值陷阱、有/无符号混比问题与三套参考实现。",
+      "controversyKind": null
+    },
+    {
+      "id": "07-07",
+      "paperId": "07",
+      "title": "死循环",
+      "status": "expanded",
+      "summary": "补充 C17 §6.8.5p6 常量条件死循环与 C++ 标准的差异、汇编等价性、RTOS 阻塞与低功耗 `__WFI()` 实战要点。",
+      "controversyKind": null
+    },
+    {
+      "id": "07-08",
+      "paperId": "07",
+      "title": "static",
+      "status": "expanded",
+      "summary": "补充 ELF 内存段与符号属性对照表、C99/C17 `[static N]` 用法、可重入性风险及头文件误用陷阱。",
+      "controversyKind": null
+    },
+    {
+      "id": "07-09",
+      "paperId": "07",
+      "title": "const",
+      "status": "expanded",
+      "summary": "补充嵌入式 `.rodata`/Flash 省 SRAM 机理、强转去 `const` 的 UB 边界、C/C++ 链接与 ICE 差异及 `const volatile` 组合用法。",
+      "controversyKind": null
+    },
+    {
+      "id": "07-10",
+      "paperId": "07",
+      "title": "volatile",
+      "status": "expanded",
+      "summary": "补充三类真实嵌入式代码示例，厘清编译器优化、读-改-写非原子性、内存屏障与 Cortex-M7 D-Cache 一致性边界。",
+      "controversyKind": null
+    },
+    {
+      "id": "07-11",
+      "paperId": "07",
+      "title": "函数指针数组",
+      "status": "expanded",
+      "summary": "补充螺旋法逐步拆解、`typedef` 工程改写、易混声明对比及嵌入式跳转表判空防 HardFault 实战提醒。",
+      "controversyKind": null
+    },
+    {
+      "id": "07-12",
+      "paperId": "07",
+      "title": "声明纠错",
+      "status": "fixed",
+      "summary": "核对原卷 `07-12.webp` 补充 `exam_typo` 争议标记，给出完整编译错误诊断与六行声明的可变性对照表。",
+      "controversyKind": "exam_typo"
+    },
+    {
+      "id": "07-13",
+      "paperId": "07",
+      "title": "调度策略",
+      "status": "expanded",
+      "summary": "补充 7 类调度策略的机制与优缺点对照表、FreeRTOS 同优先级轮转语义及优先级反转/RMS 利用率公式。",
+      "controversyKind": null
+    },
+    {
+      "id": "07-14",
+      "paperId": "07",
+      "title": "进程与线程",
+      "status": "expanded",
+      "summary": "补充进程与线程多维对比表、线程栈独立原因解析及 MCU 无 MMU 环境下 RTOS 任务模型的工程对照。",
+      "controversyKind": null
+    },
+    {
+      "id": "07-15",
+      "paperId": "07",
+      "title": "全局定义",
+      "status": "expanded",
+      "summary": "补充预处理/编译/链接三阶段机制解析、GCC 10 `-fno-common` 变化、`static` 副本陷阱与规范 `extern` 代码模板。",
+      "controversyKind": null
+    },
+    {
+      "id": "07-16",
+      "paperId": "07",
+      "title": "自增的词法分析",
+      "status": "expanded",
+      "summary": "经 `gcc -std=c17 -Wall -Wextra` 编译实测验证 `a=6, b=7, c=12`，补充最长匹配词法推导及 `a+++++b`、`y/*p` 经典陷阱。",
+      "controversyKind": null
+    },
+    {
+      "id": "07-17",
+      "paperId": "07",
+      "title": "单线发送",
+      "status": "expanded",
+      "summary": "对照原卷高清晰时序图 `07-17.webp` 核验 `0x96` 每位波形与 11.4 ms 总长，升级参考实现为单 bit 临界区保护的规范 C17 驱动代码。",
+      "controversyKind": null
+    },
+    {
+      "id": "08-01",
+      "paperId": "08",
+      "title": "自增与求值顺序",
+      "status": "verified",
+      "summary": "经 `g++ -std=c++17` 与 `gcc -std=c17` 双编译器实测验证 A/B/C/D 全部结果（B=7, C=8, D=8），补充 C++17 P0145R3 标准条文与 GCC `-Wsequence-point` 告警细节。",
+      "controversyKind": "standard_diff"
+    },
+    {
+      "id": "08-02",
+      "paperId": "08",
+      "title": "函数重载",
+      "status": "verified",
+      "summary": "核验 C++17 重载决议三步流程，补充顶层/底层 `const` 重载规则、Name Mangling 与 `extern \"C\"` 面试延伸。",
+      "controversyKind": "exam_typo"
+    },
+    {
+      "id": "08-03",
+      "paperId": "08",
+      "title": "判空",
+      "status": "expanded",
+      "summary": "补充经典四类变量零值比较规范表、短路判空防解引用崩溃要点、C++ `nullptr` 优势及地址 0 嵌入式边界。",
+      "controversyKind": null
+    },
+    {
+      "id": "08-04",
+      "paperId": "08",
+      "title": "复杂声明",
+      "status": "expanded",
+      "summary": "核对原卷 `08-04.webp` 七项要求，补充优先级拆解、指针数组与数组指针内存跨度对比、Bootloader 跳转延伸及 `typedef` 规范写法。",
+      "controversyKind": null
+    },
+    {
+      "id": "08-05",
+      "paperId": "08",
+      "title": "MAX宏",
+      "status": "fixed",
+      "summary": "将题型从 `short_answer` 精准修正为 `coding`，补充优先级反例、副作用推导、混比转换陷阱与三套参考代码。",
+      "controversyKind": null
+    },
+    {
+      "id": "08-06",
+      "paperId": "08",
+      "title": "数组尾后地址",
+      "status": "expanded",
+      "summary": "对照原卷 `08-06.webp` 还原完整 `printf` 题干，经 `gcc -std=c17` 实测验证 `a=4 p=10`，补充内存地址图与尾后指针标准边界。",
+      "controversyKind": null
+    },
+    {
+      "id": "08-07",
+      "paperId": "08",
+      "title": "memset长度",
+      "status": "expanded",
+      "summary": "对照原卷 `08-07.webp` 还原完整代码并经 `gcc -std=c17` 验证 `sizeof(buf-3)` 为指针宽度，补充 `sizeof` 不求值规则与数组部分初始化自动补零方案。",
+      "controversyKind": null
+    },
+    {
+      "id": "08-08",
+      "paperId": "08",
+      "title": "指针按值传递",
+      "status": "fixed",
+      "summary": "核对两张跨页原图补全 `exam_typo` 标注、堆/栈执行轨迹图、C/C++ `malloc` 强转注意及二级指针/返回值双方案参考代码。",
+      "controversyKind": "exam_typo"
+    },
+    {
+      "id": "08-09",
+      "paperId": "08",
+      "title": "窄化截断",
+      "status": "fixed",
+      "summary": "核对原卷 `08-09.webp` 补充 `exam_typo` 标记、完整代码题干及 `gcc -std=c17` 实测验证，详解模 $2^8$ 截断轨迹与 `-Wconversion` 防护。",
+      "controversyKind": "exam_typo"
+    },
+    {
+      "id": "08-10",
+      "paperId": "08",
+      "title": "有限长度比较",
+      "status": "verified",
+      "summary": "保持 `coding` 题型并通过 `gcc -std=c17` 7 组边界断言验证，补充 `unsigned char` 转换必要性、`'\\0'` 终止边界与恒定时间比较延伸。",
+      "controversyKind": null
+    },
+    {
+      "id": "09-01",
+      "paperId": "09",
+      "title": "色环",
+      "status": "fixed",
+      "summary": "高清复核 `09-01.webp`，确认末环清晰标注为繁体「銀」（±10%），修正原解析「末环照片较糊」的失实描述，补充色环表与贴片丝印延伸。",
+      "controversyKind": null
+    },
+    {
+      "id": "09-02",
+      "paperId": "09",
+      "title": "电容标识",
+      "status": "fixed",
+      "summary": "将题型调整为 `fill` 并补充 `acceptedTextAnswers`，核验数值换算，补充末位 `9` 特殊规则及晶振/退耦选型常识。",
+      "controversyKind": null
+    },
+    {
+      "id": "09-03",
+      "paperId": "09",
+      "title": "等效电阻",
+      "status": "verified",
+      "summary": "核对原卷电路图 `09-03.webp` 并用 Python 复算确认 $R_{AB} = 8\\,\\Omega$，补充功率分担与 ADC 戴维南等效内阻工程延伸。",
+      "controversyKind": null
+    },
+    {
+      "id": "09-04",
+      "paperId": "09",
+      "title": "等效电容",
+      "status": "verified",
+      "summary": "核对原卷电路图 `09-04.webp` 并复算确认 $C_{AB} = 10\\,\\mu\\text{F}$，补充物理极板记忆法、高压均压电阻与车规防短路串联应用。",
+      "controversyKind": null
+    },
+    {
+      "id": "09-05",
+      "paperId": "09",
+      "title": "逻辑化简",
+      "status": "verified",
+      "summary": "高清核对 `09-05.webp` 确认第三式为 `\\overline{A'+B}` 并经 Python 验证结果 `1, 1, 0`，补充吸收律、德摩根定律与运算符优先级陷阱。",
+      "controversyKind": null
+    },
+    {
+      "id": "09-06",
+      "paperId": "09",
+      "title": "非易失存储",
+      "status": "expanded",
+      "summary": "补充四类非易失存储（含 NOR Flash 对比）矩阵表、擦写粒度与寿命差异及片内 Flash 模拟 EEPROM / 安全启动 OTP 工程实践。",
+      "controversyKind": null
+    },
+    {
+      "id": "09-07",
+      "paperId": "09",
+      "title": "进制互转",
+      "status": "fixed",
+      "summary": "将题型修正为 `fill` 并补充 `acceptedTextAnswers`，经 Python 复算四空结果，补充凑 255 速算法、交叉验算及 C 前导 `0` 八进制陷阱。",
+      "controversyKind": null
+    },
+    {
+      "id": "09-08",
+      "paperId": "09",
+      "title": "反相放大",
+      "status": "verified",
+      "summary": "核对原卷 `09-08.webp` 确认反相放大拓扑与公式 $V_o = -(R_2/R_1)V_i$，补充单电源偏置公式、输入阻抗与平衡电阻工程要点。",
+      "controversyKind": null
+    },
+    {
+      "id": "09-09",
+      "paperId": "09",
+      "title": "芯片选型",
+      "status": "expanded",
+      "summary": "补充高分回答模板、STM32 料号命名解析规则及面试官围绕所填型号的典型深挖方向。",
+      "controversyKind": null
+    },
+    {
+      "id": "09-10",
+      "paperId": "09",
+      "title": "IO分时复用",
+      "status": "fixed",
+      "summary": "将题型从误标的 `coding` 修正为 `circuit`，移除非代码 `referenceCode` 中的 ASCII 图并移入 `derivation`，同时补充高阻隔离与极低成本直连双方案及 1 kΩ 防短路/LED 压降陷阱。",
+      "controversyKind": null
+    },
+    {
+      "id": "09-11",
+      "paperId": "09",
+      "title": "H桥",
+      "status": "fixed",
+      "summary": "清理原非代码 `referenceCode` 里的 ASCII 框图并移入 `derivation`，补充 4 种工作态真值表、4.5 V 低压避坑 L298N、电平移位与上下拉防复位误导通细节。",
+      "controversyKind": null
+    },
+    {
+      "id": "09-12",
+      "paperId": "09",
+      "title": "三数极值",
+      "status": "expanded",
+      "summary": "补充规范 ASCII 流程图、3 次比较最优算法与 C17 参考实现，以及全负数初始化陷阱和 $3N/2$ 极值扩展。",
+      "controversyKind": null
+    },
+    {
+      "id": "09-13",
+      "paperId": "09",
+      "title": "秒级延时",
+      "status": "fixed",
+      "summary": "修复原 `shortAnswer` 截断并将题型升级为 `coding`，补充无符号差值防回绕原理、8051 三重 `DJNZ` 精确周期算式及 C 空循环 `-O2` 优化陷阱。",
+      "controversyKind": null
+    },
+    {
+      "id": "09-14",
+      "paperId": "09",
+      "title": "岗位规划",
+      "status": "expanded",
+      "summary": "压缩精简 `shortAnswer` 至 120 字内，构建「岗位三维认知 + 三阶段量化里程碑」高分作答框架与面试追问应对。",
+      "controversyKind": null
+    },
+    {
+      "id": "09-15",
+      "paperId": "09",
+      "title": "最小系统",
+      "status": "expanded",
+      "summary": "补充四大模块详细电路参数、11.0592 MHz 串口整除原理、51 高电平复位与 STM32 低电平复位的对比踩坑点。",
+      "controversyKind": null
+    },
+    {
+      "id": "09-16",
+      "paperId": "09",
+      "title": "RAM、ROM与栈",
+      "status": "expanded",
+      "summary": "补充 ROM/RAM 对比表、MCU 启动段映射（`.text`/`.rodata`/`.data`/`.bss`）、Cortex-M vs 8051 栈生长方向及堆栈术语辨析。",
+      "controversyKind": null
+    },
+    {
+      "id": "09-17",
+      "paperId": "09",
+      "title": "周期换算",
+      "status": "fixed",
+      "summary": "将题型调整为 `fill` 并补充 `acceptedTextAnswers`，复算确认 `2 μs`，补充 $1\\,\\text{MHz}\\leftrightarrow 1\\,\\mu\\text{s}$ 心算锚点与 STM32 `ARR = 143` 延伸。",
+      "controversyKind": null
+    },
+    {
+      "id": "09-18",
+      "paperId": "09",
+      "title": "喂狗位置",
+      "status": "expanded",
+      "summary": "补充 RTOS 多任务心跳位掩码喂狗代码示例、定时器中断喂狗致命反例，以及 IWDG vs WWDG 与复位原因寄存器排查延伸。",
+      "controversyKind": null
+    },
+    {
+      "id": "09-19",
+      "paperId": "09",
+      "title": "十六转二",
+      "status": "fixed",
+      "summary": "将题型修正为 `fill` 并补充 `acceptedTextAnswers`，经 Python 验证 `0xAC = 10101100₂`，补充 8-4-2-1 展开、位编号与补码延伸。",
+      "controversyKind": null
+    },
+    {
+      "id": "09-20",
+      "paperId": "09",
+      "title": "位掩码",
+      "status": "fixed",
+      "summary": "将题型精准修正为 `coding`，经 `gcc -std=c17` 验证置位与清零，补充二进制按位轨迹、`1 << 31` UB 警示及 STM32 `BSRR` 原子操作延伸。",
+      "controversyKind": null
+    },
+    {
+      "id": "09-21",
+      "paperId": "09",
+      "title": "头文件保护",
+      "status": "expanded",
+      "summary": "补充单翻译单元与跨翻译单元双重防线完整代码模板、C17 保留标识符命名规范、`#pragma once` 边界及 `static inline` 延伸。",
+      "controversyKind": null
+    },
+    {
+      "id": "09-22",
+      "paperId": "09",
+      "title": "指针交换",
+      "status": "fixed",
+      "summary": "将题型精准修正为 `coding`，补充 `referenceCode`，深度对比临时变量法、异或法别名清零 Bug 及加减法溢出 UB。",
+      "controversyKind": null
+    },
+    {
+      "id": "09-23",
+      "paperId": "09",
+      "title": "代码区",
+      "status": "fixed",
+      "summary": "将题型精准修正为 `coding`，补充 Keil C51、ARM GCC/Clang 与 AVR `PROGMEM` 多平台对照实现及 `.map` 核验与 XOM 风险提示。",
+      "controversyKind": null
+    },
+    {
+      "id": "09-24",
+      "paperId": "09",
+      "title": "数组升序",
+      "status": "expanded",
+      "summary": "经 `gcc -std=c17` 实测验证排序结果与代码，优化 `referenceCode` 加入 `NULL`/`n < 2` 防护防 `size_t` 下溢，补充稳定性与 MCU 栈深选型分析。",
+      "controversyKind": null
+    },
+    {
+      "id": "10-01",
+      "paperId": "10",
+      "title": "模拟加法",
+      "status": "fixed",
+      "summary": "缩短超长的 shortAnswer（原 123 字），移除误填入 referenceCode 的 ASCII 电路图，补充虚短虚断推导、偏置平衡电阻计算及单电源同相替代方案。",
+      "controversyKind": null
+    },
+    {
+      "id": "10-02",
+      "paperId": "10",
+      "title": "继电器",
+      "status": "expanded",
+      "summary": "移除误放于 referenceCode 的 ASCII 电路图，扩充逻辑级 MOSFET 选型校核、续流钳位原理、齐纳加速退磁及工业隔离陷阱。",
+      "controversyKind": null
+    },
+    {
+      "id": "10-03",
+      "paperId": "10",
+      "title": "光耦隔离",
+      "status": "fixed",
+      "summary": "修正原题误标 type='coding' 为 'circuit'，移除误填的 referenceCode，独立复算 IF/功耗/IC/CTR 数值并补充 LED 反向耐压与双向光耦工程边界。",
+      "controversyKind": null
+    },
+    {
+      "id": "10-04",
+      "paperId": "10",
+      "title": "外围芯片",
+      "status": "fixed",
+      "summary": "修正原题 type='circuit' 为更准确的 'short_answer'，扩充五大类常用外围芯片对照表及电压域、EEPROM/Flash 选型常见踩坑。",
+      "controversyKind": null
+    },
+    {
+      "id": "10-05",
+      "paperId": "10",
+      "title": "直流电源",
+      "status": "expanded",
+      "summary": "核验 12 V→5 V @ 0.5 A 损耗 3.5 W 与效率 41.7% 计算无误，扩充 Buck 选型设计流程、PCB 热回路及示波器纹波测量踩坑。",
+      "controversyKind": null
+    },
+    {
+      "id": "10-06",
+      "paperId": "10",
+      "title": "波特率",
+      "status": "expanded",
+      "summary": "核验 9600 Bd 8N1 对应 104.17 μs/bit 与 960 B/s 计算无误，扩充协议对比表、波特率与比特率公式及 UART 时钟容差要点。",
+      "controversyKind": null
+    },
+    {
+      "id": "10-07",
+      "paperId": "10",
+      "title": "中断响应",
+      "status": "expanded",
+      "summary": "扩充 Cortex-M 硬件压栈与 NVIC 仲裁流程、写缓冲清标志二次触发陷阱及 RTOS 中断优先级约束。",
+      "controversyKind": null
+    },
+    {
+      "id": "10-08",
+      "paperId": "10",
+      "title": "PWM",
+      "status": "expanded",
+      "summary": "扩充定时器 PSC/ARR/CCR 计算公式、CCR 预装载防毛刺、互补死区及中心对齐 PWM 面试延伸。",
+      "controversyKind": null
+    },
+    {
+      "id": "10-09",
+      "paperId": "10",
+      "title": "按键消抖",
+      "status": "expanded",
+      "summary": "将参考代码升级为可重入的 C17 结构体多按键消抖实现（经 gcc -std=c17 -Wall -Wextra -Werror 验证），补充状态演进轨迹与并行消抖追问。",
+      "controversyKind": null
+    },
+    {
+      "id": "10-10",
+      "paperId": "10",
+      "title": "成员访问",
+      "status": "expanded",
+      "summary": "扩充 C17 指定初始化器示例、运算符优先级说明、结构体填充字节 memcmp 踩坑及 container_of 面试延伸。",
+      "controversyKind": null
+    },
+    {
+      "id": "10-11",
+      "paperId": "10",
+      "title": "联合体",
+      "status": "expanded",
+      "summary": "扩充标签联合体与大小端检测示例、union 对齐大小计算以及 C/C++ 类型双关标准差异踩坑。",
+      "controversyKind": null
+    },
+    {
+      "id": "10-12",
+      "paperId": "10",
+      "title": "冒泡降序",
+      "status": "expanded",
+      "summary": "升级参考代码加入 NULL 防护与 swapped 早停优化（经 gcc -std=c17 验证），补充外部链接属性、数组形参退化与越界边界分析。",
+      "controversyKind": null
+    },
+    {
+      "id": "10-13",
+      "paperId": "10",
+      "title": "去极值滤波",
+      "status": "fixed",
+      "summary": "修正原题误标 type='circuit' 为 'coding'，补充经 gcc -std=c17 验证的去极值滤波参考代码，核验算例均值 170 vs 100 并完善防溢出与延迟边界。",
+      "controversyKind": null
+    },
+    {
+      "id": "10-14",
+      "paperId": "10",
+      "title": "温控PID",
+      "status": "expanded",
+      "summary": "扩充离散位置式 PID 数学公式、恒温控制三阶段推演、抗积分饱和与微分先行踩坑及增量式 PID 对比追问。",
+      "controversyKind": null
+    },
+    {
+      "id": "10-15",
+      "paperId": "10",
+      "title": "三相正反转",
+      "status": "fixed",
+      "summary": "修复原 shortAnswer 末尾截断缺陷（原“非施”），补充主回路换相与控制回路双重互锁示意、触点熔焊与反接冲击电流安全边界。",
+      "controversyKind": null
+    },
+    {
+      "id": "11-01",
+      "paperId": "11",
+      "title": "首元素",
+      "status": "expanded",
+      "summary": "经 gcc -std=c17 验证结果无误，扩充四选项详细解析、指针步长内存表及 &a+1 面试追问。",
+      "controversyKind": null
+    },
+    {
+      "id": "11-02",
+      "paperId": "11",
+      "title": "逗号表达式",
+      "status": "expanded",
+      "summary": "经 gcc -std=c17 验证输出 20 且 x=15，扩充四选项解析、顺序点机制及逗号运算符 vs 参数分隔符陷阱。",
+      "controversyKind": null
+    },
+    {
+      "id": "11-03",
+      "paperId": "11",
+      "title": "大写判断",
+      "status": "verified",
+      "summary": "经 gcc -std=c17 遍历全部 256 个 char 取值核验，确认 C 为推荐主解、B 为真值等价次解，保留 dual_key 争议标注并补充 <ctype.h> unsigned char 转换边界。",
+      "controversyKind": "dual_key"
+    },
+    {
+      "id": "11-04",
+      "paperId": "11",
+      "title": "数组容量",
+      "status": "expanded",
+      "summary": "经 gcc -std=c17 验证 sizeof(b)==11、strlen(b)==10，扩充四选项解析、内存布局表及截断终止符陷阱。",
+      "controversyKind": null
+    },
+    {
+      "id": "11-05",
+      "paperId": "11",
+      "title": "break",
+      "status": "expanded",
+      "summary": "扩充四选项解析、break/continue 对比以及循环内嵌 switch 仅退出 switch 的典型嵌入式状态机踩坑。",
+      "controversyKind": null
+    },
+    {
+      "id": "11-06",
+      "paperId": "11",
+      "title": "前置自增",
+      "status": "expanded",
+      "summary": "经 gcc -std=c17 验证输出 \\na=8 且 a==6，扩充四选项解析、优先级推导及旧式 main()/UB 边界说明。",
+      "controversyKind": null
+    },
+    {
+      "id": "11-07",
+      "paperId": "11",
+      "title": "值传递",
+      "status": "expanded",
+      "summary": "还原原图完整 C 代码并经 gcc -std=c17 验证输出 1,2,3，补充 acceptedTextAnswers、栈帧轨迹与二级指针/AAPCS 延伸。",
+      "controversyKind": null
+    },
+    {
+      "id": "11-08",
+      "paperId": "11",
+      "title": "前置与后置",
+      "status": "expanded",
+      "summary": "还原原图完整代码并经 gcc -std=c17 验证输出 9,7,9,8，补充 acceptedTextAnswers、状态追踪表及 while(cnt--) 无符号回绕追问。",
+      "controversyKind": null
+    },
+    {
+      "id": "11-09",
+      "paperId": "11",
+      "title": "字符串转整数",
+      "status": "fixed",
+      "summary": "修复原 referenceCode 缺失 NULL 防护、头文件及形参名不一致问题，清理 shortAnswer 转义符，并用 gcc -std=c17 -Wall -Wextra -Werror 覆盖 INT_MIN/INT_MAX/超界全套用例。",
+      "controversyKind": null
+    },
+    {
+      "id": "11-10",
+      "paperId": "11",
+      "title": "整数转字符串",
+      "status": "fixed",
+      "summary": "修复原 referenceCode 缺失 NULL 防护、头文件及隐式符号转换告警，清理 shortAnswer 转义符，并经 gcc -std=c17 验证 0/-120/INT_MIN/INT_MAX 全通过。",
+      "controversyKind": null
+    },
+    {
+      "id": "12-01",
+      "paperId": "12",
+      "title": "无符号回绕",
+      "status": "expanded",
+      "summary": "经 gcc -std=c17 验证 j=-10 输出 <=0 且 j=-20 输出 >0，补充 acceptedTextAnswers、跨字长分析及 SysTick 无符号减法回绕应用。",
+      "controversyKind": null
+    },
+    {
+      "id": "12-02",
+      "paperId": "12",
+      "title": "指针下标",
+      "status": "fixed",
+      "summary": "修正原题 type='short_answer' 为 'code_output'，按原图 12-02.jpg 补全代码段并添加 acceptedTextAnswers=['11']，经 gcc -std=c17 验证无误。",
+      "controversyKind": null
+    },
+    {
+      "id": "12-03",
+      "paperId": "12",
+      "title": "执行地址",
+      "status": "fixed",
+      "summary": "修复原 shortAnswer 截断缺陷（原“应先停相关中断、核”），新增涵盖直接 Thumb 跳转与 Cortex-M 向量表安全切栈跳转的 referenceCode 并补齐 VTOR/DMA/MSP 陷阱。",
+      "controversyKind": null
+    },
+    {
+      "id": "12-04",
+      "paperId": "12",
+      "title": "偶校验",
+      "status": "fixed",
+      "summary": "核对原图 12-04.jpg 与 Python 位运算验证，确认 0x37 LSB 先行为 11101100、偶校验为 1，并新增 exam_error 争议标注指出原卷结束位误印为 0。",
+      "controversyKind": "exam_typo"
+    },
+    {
+      "id": "12-05",
+      "paperId": "12",
+      "title": "ADC反推分压",
+      "status": "expanded",
+      "summary": "核对原图 12-05.jpg 电路拓扑与 Python 计算，确认 /64（0.8/0.8/3.2 V）与 /63（0.813/0.813/3.251 V）双口径，补充戴维南采样源阻抗 1.75 kΩ 与高阻分压坑点。",
+      "controversyKind": null
+    },
+    {
+      "id": "12-06",
+      "paperId": "12",
+      "title": "串口找帧",
+      "status": "fixed",
+      "summary": "对齐原图 12-06b.jpg 题干（修正“几十个”为“几个多余无效字节”），加固 referenceCode 增加 NULL 防护与常量宏并经 gcc -std=c17 测试重叠帧头与伪帧头场景通过。",
+      "controversyKind": null
+    },
+    {
+      "id": "12-07",
+      "paperId": "12",
+      "title": "超声测距与基极限流",
+      "status": "expanded",
+      "summary": "核对原图 12-07.jpg 并用 Python 复验 12.5 μs、17 cm 及 3.3V/5V 下基极电流（7.88/13.03 mA），补充温补声速与过饱和设计延伸。",
+      "controversyKind": null
+    },
+    {
+      "id": "12-08",
+      "paperId": "12",
+      "title": "串口波形",
+      "status": "fixed",
+      "summary": "修正原题误标 type='coding' 为 'short_answer'，移除误填的 referenceCode，核验 0x55 时序及 RS-232 负逻辑/RS-485 真值表细节并补充 IWDG/WWDG 陷阱。",
+      "controversyKind": null
+    },
+    {
+      "id": "12-09",
+      "paperId": "12",
+      "title": "系统资源",
+      "status": "expanded",
+      "summary": "扩充 STM32F407 结构化资源答题范本、外设联动场景及 CCM RAM 不可 DMA 访问的深度追问。",
+      "controversyKind": null
+    },
+    {
+      "id": "12-10",
+      "paperId": "12",
+      "title": "sizeof",
+      "status": "fixed",
+      "summary": "核对原图 12-10.jpg 补全精确代码段（含大写 I = %d），新增 code_defect 争议标注指出未声明 i 的编译缺陷，添加 acceptedTextAnswers 并经 gcc -std=c17 验证。",
+      "controversyKind": "exam_typo"
+    },
+    {
+      "id": "12-11",
+      "paperId": "12",
+      "title": "上电排查",
+      "status": "expanded",
+      "summary": "扩充五步硬件-固件分层排障 SOP，补充 Semihosting 脱离仿真器卡死、10× 探头测晶振及 HardFault 诊断追问。",
+      "controversyKind": null
+    },
+    {
+      "id": "12-12",
+      "paperId": "12",
+      "title": "任务冲突",
+      "status": "expanded",
+      "summary": "扩充四步产线应急决策框架（定级评估、并行升级、时间盒止损、透明留痕与复盘）及双死线升级追问。",
+      "controversyKind": null
+    },
+    {
+      "id": "13-01",
+      "paperId": "13",
+      "title": "字符提升",
+      "status": "expanded",
+      "summary": "使用 gcc -std=c17 分别在 -fsigned-char 与 -funsigned-char 下实测核验，补全整数提升分步推导、ARM 与 x86 平台差异及工程踩坑。",
+      "controversyKind": null
+    },
+    {
+      "id": "13-02",
+      "paperId": "13",
+      "title": "跨行访问",
+      "status": "expanded",
+      "summary": "通过 gcc -std=c17 实测验证 0x18，补充内存分布图示、进制换算及 C17 §6.5.6 子对象尾后指针 UB 边界说明。",
+      "controversyKind": null
+    },
+    {
+      "id": "13-03",
+      "paperId": "13",
+      "title": "I²C空闲",
+      "status": "expanded",
+      "summary": "补充 I2C 开漏+上拉物理层拓扑图、线与逻辑、推挽误配风险及总线死锁恢复追问。",
+      "controversyKind": null
+    },
+    {
+      "id": "13-04",
+      "paperId": "13",
+      "title": "静态函数",
+      "status": "expanded",
+      "summary": "补全 ELF 符号表 LOCAL/GLOBAL 对比、头文件放置陷阱及通过函数指针回调的边界说明。",
+      "controversyKind": null
+    },
+    {
+      "id": "13-05",
+      "paperId": "13",
+      "title": "后测循环",
+      "status": "expanded",
+      "summary": "通过 gcc -std=c17 实测核验 j=1, i=1，补全执行轨迹表与 do{...}while(0) 宏惯用法延伸。",
+      "controversyKind": null
+    },
+    {
+      "id": "13-06",
+      "paperId": "13",
+      "title": "PCM满量程",
+      "status": "expanded",
+      "summary": "对照原卷 13-06.webp 核验，补全 16-bit PCM 补码位分布、dBFS/SQNR 公式及饱和防爆音工程细节。",
+      "controversyKind": null
+    },
+    {
+      "id": "13-07",
+      "paperId": "13",
+      "title": "行指针",
+      "status": "expanded",
+      "summary": "使用 gcc -std=c17 验证 sizeof(*(p+2))==12、**(p+2)==7 及地址等价性，修复原解析转义字符并补全类型层级推导。",
+      "controversyKind": null
+    },
+    {
+      "id": "13-08",
+      "paperId": "13",
+      "title": "区间判断",
+      "status": "expanded",
+      "summary": "补全关系运算符左结合性推演、短路求值与单次无符号区间比较优化技巧。",
+      "controversyKind": null
+    },
+    {
+      "id": "13-09",
+      "paperId": "13",
+      "title": "函数签名",
+      "status": "fixed",
+      "summary": "对照原卷 13-09.webp 并用 gcc -std=c17 -pedantic-errors 实证类型不兼容报错，补齐 controversy(exam_typo) 标注与右左法则拆解。",
+      "controversyKind": "exam_typo"
+    },
+    {
+      "id": "13-10",
+      "paperId": "13",
+      "title": "定时器优先级",
+      "status": "expanded",
+      "summary": "对照原卷 13-10.webp 与 ThreadX 文档，补充 ThreadX/FreeRTOS/RT-Thread 定时器上下文对比表及回调禁阻塞踩坑说明。",
+      "controversyKind": null
+    },
+    {
+      "id": "13-11",
+      "paperId": "13",
+      "title": "控制语句",
+      "status": "expanded",
+      "summary": "补全 C17 §6.8 语句分类表、常见误计数陷阱（else/case）及嵌入式 goto cleanup 错误回滚模式。",
+      "controversyKind": null
+    },
+    {
+      "id": "13-12",
+      "paperId": "13",
+      "title": "强制转换",
+      "status": "expanded",
+      "summary": "补全符号扩展/零扩展机制、<ctype.h> 传参 UB 坑点及 C 与 C++ 强转语法差异。",
+      "controversyKind": null
+    },
+    {
+      "id": "13-13",
+      "paperId": "13",
+      "title": "箭头运算",
+      "status": "expanded",
+      "summary": "补全优先级对比、C++ 运算符重载差异及 offsetof/container_of 嵌入式追问。",
+      "controversyKind": null
+    },
+    {
+      "id": "13-14",
+      "paperId": "13",
+      "title": "指针宽度",
+      "status": "expanded",
+      "summary": "补全 32/64/16 位平台指针大小对比表、sizeof(a) vs sizeof(p) 差异及函数传参退化陷阱。",
+      "controversyKind": null
+    },
+    {
+      "id": "13-15",
+      "paperId": "13",
+      "title": "I²S信号",
+      "status": "expanded",
+      "summary": "补充 I2S 四线频率公式、标准 I2S 1-BCLK 延迟时序图、左右对齐失配风险及 TDM 多声道追问。",
+      "controversyKind": null
+    },
+    {
+      "id": "13-16",
+      "paperId": "13",
+      "title": "SPI方向",
+      "status": "expanded",
+      "summary": "补全 SPI 四线主从方向表、与 UART 交叉接法区分、多从机 MISO 高阻注意事项及 CPOL/CPHA 延伸。",
+      "controversyKind": null
+    },
+    {
+      "id": "13-17",
+      "paperId": "13",
+      "title": "左移",
+      "status": "expanded",
+      "summary": "使用 gcc -std=c17 验证 a=10，补充 C17 §6.5.7 有符号左移 UB 边界及有符号右移替代除法的经典坑点。",
+      "controversyKind": null
+    },
+    {
+      "id": "13-18",
+      "paperId": "13",
+      "title": "异或",
+      "status": "fixed",
+      "summary": "核对原卷 13-18.webp 确认原题使用标准 C 运算符 `a = a^b;`，修正原题干误转录的 `⊕` 为 `^`，并通过 gcc -std=c17 验证 0x0E。",
+      "controversyKind": null
+    },
+    {
+      "id": "13-19",
+      "paperId": "13",
+      "title": "取反",
+      "status": "expanded",
+      "summary": "用 gcc -std=c17 实测验证 0xF5，补充 ~a 整数提升导致 (~a == 0xF5) 为假及 uint64_t 掩码截断隐患。",
+      "controversyKind": null
+    },
+    {
+      "id": "13-20",
+      "paperId": "13",
+      "title": "队列阻塞",
+      "status": "fixed",
+      "summary": "核对原卷 13-20.webp 修正题干措辞（检测->检索），补充 ThreadX tx_queue_receive 三种 wait_option 行为表及 ISR 禁用阻塞踩坑。",
+      "controversyKind": null
+    },
+    {
+      "id": "13-21",
+      "paperId": "13",
+      "title": "三目运算",
+      "status": "expanded",
+      "summary": "用 gcc -std=c17 验证结果 res=8 且 b=3，扩充逐项解析与 C17 条件运算符序列点/宏双重求值踩坑。",
+      "controversyKind": null
+    },
+    {
+      "id": "13-22",
+      "paperId": "13",
+      "title": "整数除法",
+      "status": "fixed",
+      "summary": "核对原卷 13-22.webp 并用 gcc -std=c17 验证输出为 0，补充 exam_typo 标注（/r/n 与隐式 main）及完整逐项解析。",
+      "controversyKind": "exam_typo"
+    },
+    {
+      "id": "13-23",
+      "paperId": "13",
+      "title": "字节单位",
+      "status": "expanded",
+      "summary": "扩充四项选项分析，补充 CHAR_BIT（如 TI C2000 16-bit byte）、size_t 无符号下溢及 sizeof 编译期不求值特性。",
+      "controversyKind": null
+    },
+    {
+      "id": "13-24",
+      "paperId": "13",
+      "title": "首行退化",
+      "status": "expanded",
+      "summary": "使用 gcc -std=c17 -pedantic-errors 逐项验证四条赋值语句的类型约束，补全四项类型/步长对比表与详尽逐项解析。",
+      "controversyKind": null
+    },
+    {
+      "id": "13-25",
+      "paperId": "13",
+      "title": "行指针赋值",
+      "status": "expanded",
+      "summary": "使用 gcc -std=c17 -pedantic-errors 实测核验 A/D 合法、B/C 报错，补全二维数组三层指针映射表与连续矩阵动态分配追问。",
+      "controversyKind": null
+    },
+    {
+      "id": "13-26",
+      "paperId": "13",
+      "title": "线程通信",
+      "status": "fixed",
+      "summary": "修正原数据 controversy.note 中把 B 与 D 中文名颠倒的错误（B 为事件标志组、D 为信号量），补全四大 RTOS IPC 原语选型矩阵与 ISR 禁 mutex 坑点。",
+      "controversyKind": "dual_key"
+    },
+    {
+      "id": "13-27",
+      "paperId": "13",
+      "title": "二维遍历",
+      "status": "expanded",
+      "summary": "完善可独立编译的 C17 参考实现，补充部分初始化零填充规则、子对象越界 UB 对比及 Cache 局部性延伸。",
+      "controversyKind": null
+    },
+    {
+      "id": "13-28",
+      "paperId": "13",
+      "title": "闰年",
+      "status": "expanded",
+      "summary": "补全完整规范 C17 主程序与 is_leap_year 函数、格里高利历由来、scanf 校验坑点及 RTC 换算追问。",
+      "controversyKind": null
+    },
+    {
+      "id": "13-29",
+      "paperId": "13",
+      "title": "位镜像",
+      "status": "expanded",
+      "summary": "用 gcc -std=c17 实测验证 {0x08, 0x88}，升级为带长度与空指针保护的 C17 参考实现，并补充 SWAR 分治法与 ARM RBIT 指令。",
+      "controversyKind": null
+    },
+    {
+      "id": "13-30",
+      "paperId": "13",
+      "title": "大小端",
+      "status": "expanded",
+      "summary": "用 gcc -std=c17 验证 bswap32(0x55667788u)==0x88776655u，补充内存地址表、有符号移位 UB 警告及端序无关 read_be32 实现。",
+      "controversyKind": null
+    },
+    {
+      "id": "13-31",
+      "paperId": "13",
+      "title": "左右声道",
+      "status": "expanded",
+      "summary": "补充芯片手册核心术语拆解表、active/channel 翻译陷阱及 I2S 与左对齐 LRCLK 极性差异延伸。",
+      "controversyKind": null
+    },
+    {
+      "id": "13-32",
+      "paperId": "13",
+      "title": "双向总线",
+      "status": "expanded",
+      "summary": "补充 2-way vs 2-line 术语表及为何 SCL 同属双向线（时钟延展/多主机同步）的深度解读。",
+      "controversyKind": null
+    },
+    {
+      "id": "13-33",
+      "paperId": "13",
+      "title": "起始条件",
+      "status": "expanded",
+      "summary": "补充主干/状语语法拆解、I2C START 波形图及 Repeated START 总线防抢占实战追问。",
+      "controversyKind": null
+    },
+    {
+      "id": "13-34",
+      "paperId": "13",
+      "title": "差分等长",
+      "status": "fixed",
+      "summary": "核对原卷 13-34.webp，补充 exam_typo 标注（for the snake of 笔误）、mil/mm 换算及分段就近绕等长防共模辐射原理。",
+      "controversyKind": "exam_typo"
+    },
+    {
+      "id": "14-01",
+      "paperId": "14",
+      "title": "预处理诊断",
+      "status": "expanded",
+      "summary": "补充工程代码示例、C17 §7.1.3 保留宏名禁忌、多翻译单元链接重定义边界及 #pragma once / _Static_assert 对比追问。",
+      "controversyKind": null
+    },
+    {
+      "id": "14-02",
+      "paperId": "14",
+      "title": "关键字",
+      "status": "expanded",
+      "summary": "补全三关键字正交维度对照表、MMIO const volatile 示例、volatile 非原子性常见误区及 D-Cache/C 与 C++ const 差异追问。",
+      "controversyKind": null
+    },
+    {
+      "id": "14-03",
+      "paperId": "14",
+      "title": "形参修改",
+      "status": "expanded",
+      "summary": "补充栈帧隔离图示、两种正确改写方式、C 语言传指针仍为值传递（需二级指针改指针本身）辨析及 ARM AAPCS 延伸。",
+      "controversyKind": null
+    },
+    {
+      "id": "14-04",
+      "paperId": "14",
+      "title": "位掩码",
+      "status": "expanded",
+      "summary": "补充逐位二进制演练、C17 参考代码、uint64_t 反码掩码高 32 位清零高危坑及 STM32 BSRR 原子置位追问。",
+      "controversyKind": null
+    },
+    {
+      "id": "14-05",
+      "paperId": "14",
+      "title": "ISR评审",
+      "status": "expanded",
+      "summary": "补全经典 ISR 评审 5 大得分点、Cortex-M4F 单精度 FPU 与双精度软浮点细节及 Top-Half/Bottom-Half 重构代码。",
+      "controversyKind": null
+    },
+    {
+      "id": "14-06",
+      "paperId": "14",
+      "title": "无符号转换",
+      "status": "expanded",
+      "summary": "使用 gcc -std=c17 实测验证 a+b=4294967282(0xFFFFFFF2) 输出 '> 6'，补充窄无符号(uint16_t)+int 不转无符号的重要边界及定时器回绕延伸。",
+      "controversyKind": null
+    },
+    {
+      "id": "14-07",
+      "paperId": "14",
+      "title": "指针别名",
+      "status": "expanded",
+      "summary": "补全多变量声明展开对比、const tPS vs const dPS 顶层/底层 const 差异及 Linux 内核不透明句柄规范延伸。",
+      "controversyKind": null
+    },
+    {
+      "id": "14-08",
+      "paperId": "14",
+      "title": "自增分词",
+      "status": "expanded",
+      "summary": "使用 gcc -std=c17 实测验证 a=6, b=7, c=12，补充贪心分词步骤、a+++++b 右值报错与 y/*p 注释经典坑点。",
+      "controversyKind": null
+    },
+    {
+      "id": "14-09",
+      "paperId": "14",
+      "title": "回文判断",
+      "status": "expanded",
+      "summary": "使用 gcc -std=c17 测试 0/3/121/1221/12321/45254/10/-121/INT_MAX 全通过，补充奇偶位轨迹、末尾零误判原因及防溢出原理。",
+      "controversyKind": null
+    },
+    {
+      "id": "14-10",
+      "paperId": "14",
+      "title": "十六进制打包",
+      "status": "fixed",
+      "summary": "修复原参考代码缺失非法字符范围校验（如 '<0' 或 'G' 静默错误）及缺失输出缓冲区容量上限检查的安全缺陷，并用 gcc -std=c17 验证全边界用例。",
+      "controversyKind": null
+    },
+    {
+      "id": "15-01",
+      "paperId": "15",
+      "title": "去极值平均与截断",
+      "status": "fixed",
+      "summary": "对照原卷 15-01.webp 补全题干完整 C 代码，将题型由 short_answer 修正为 code_output 并配置 acceptedTextAnswers=['13']，用 gcc -std=c17 验证 tep1=13，并剖析三大嵌入式滤波工程缺陷。",
+      "controversyKind": null
+    },
+    {
+      "id": "16-01",
+      "paperId": "16",
+      "title": "static",
+      "status": "expanded",
+      "summary": "扩充 C17 存储期与链接属性机制、内存段布局、C99 数组形参 static 契约及嵌入式重入隐患。",
+      "controversyKind": null
+    },
+    {
+      "id": "16-02",
+      "paperId": "16",
+      "title": "引用",
+      "status": "expanded",
+      "summary": "补充 C/C++ 语言边界、全维度对比表、底层 ABI 实现与悬空引用/const 引用陷阱。",
+      "controversyKind": null
+    },
+    {
+      "id": "16-03",
+      "paperId": "16",
+      "title": "头文件保护",
+      "status": "expanded",
+      "summary": "补全菱形包含展开机理、标准模板代码、保留标识符规范及与 #pragma once 的对比。",
+      "controversyKind": null
+    },
+    {
+      "id": "16-04",
+      "paperId": "16",
+      "title": "头文件路径",
+      "status": "expanded",
+      "summary": "补充 GCC 完整搜索链、C17 实现相关语义、同名遮蔽风险及排查命令。",
+      "controversyKind": null
+    },
+    {
+      "id": "16-05",
+      "paperId": "16",
+      "title": "实时性",
+      "status": "expanded",
+      "summary": "系统补全确定性定义、硬/固/软实时分类、RTOS 关键时间指标及优先级翻转陷阱。",
+      "controversyKind": null
+    },
+    {
+      "id": "16-06",
+      "paperId": "16",
+      "title": "变量布局",
+      "status": "expanded",
+      "summary": "补充 MCU Flash/SRAM 段布局表、crt0 启动搬运流程及局部大数组/悬空指针陷阱。",
+      "controversyKind": null
+    },
+    {
+      "id": "16-07",
+      "paperId": "16",
+      "title": "AVL树",
+      "status": "expanded",
+      "summary": "补充平衡因子定义、四种旋转机理、斐波那契树高上界公式及 AVL vs 红黑树工程对比。",
+      "controversyKind": null
+    },
+    {
+      "id": "16-08",
+      "paperId": "16",
+      "title": "栈溢出",
+      "status": "expanded",
+      "summary": "系统区分栈溢出与堆破坏机理，补充 Cortex-M 压栈开销与 MPU/水位线检测手段。",
+      "controversyKind": null
+    },
+    {
+      "id": "16-09",
+      "paperId": "16",
+      "title": "冒泡复杂度",
+      "status": "expanded",
+      "summary": "补充精确比较次数求和公式、稳定性分析、带早退优化的 C17 参考实现及无符号下溢防护。",
+      "controversyKind": null
+    },
+    {
+      "id": "16-10",
+      "paperId": "16",
+      "title": "虚函数",
+      "status": "expanded",
+      "summary": "从 vptr/vtable 底层机理逐项拆解不可为虚的函数，并纠正 inline 不可为虚的常见误区。",
+      "controversyKind": null
+    },
+    {
+      "id": "16-11",
+      "paperId": "16",
+      "title": "队列和栈",
+      "status": "expanded",
+      "summary": "补全结构化对比表、循环队列假溢出与判满技巧及嵌入式 SPSC 环形缓冲应用。",
+      "controversyKind": null
+    },
+    {
+      "id": "16-12",
+      "paperId": "16",
+      "title": "switch",
+      "status": "expanded",
+      "summary": "补充 C17 §6.8.4.2 类型规范、跳转表底层机制、fall-through 与 MISRA-C 防御性 default。",
+      "controversyKind": null
+    },
+    {
+      "id": "16-13",
+      "paperId": "16",
+      "title": "同名遮蔽",
+      "status": "expanded",
+      "summary": "补充词法作用域起始点、int x = x 的 UB 陷阱、C 内层 extern 与 C++ ::x 对比及 -Wshadow 规范。",
+      "controversyKind": null
+    },
+    {
+      "id": "16-14",
+      "paperId": "16",
+      "title": "extern",
+      "status": "expanded",
+      "summary": "补全标准多文件声明/定义规范、类型自检机制及数组/指针跨文件错配崩溃陷阱。",
+      "controversyKind": null
+    },
+    {
+      "id": "16-15",
+      "paperId": "16",
+      "title": "头文件定义",
+      "status": "expanded",
+      "summary": "补充编译/链接两阶段机理、GCC 10 -fno-common 行为变化及 C/C++ const/inline 差异。",
+      "controversyKind": null
+    },
+    {
+      "id": "16-16",
+      "paperId": "16",
+      "title": "恒真循环",
+      "status": "expanded",
+      "summary": "补充 C17 for 语句语法规范、与 for(;;)/while(1) 告警对比及空无限循环前向进展标准细节。",
+      "controversyKind": null
+    },
+    {
+      "id": "16-17",
+      "paperId": "16",
+      "title": "前测与后测",
+      "status": "expanded",
+      "summary": "补全语法澄清、执行轨迹对比、工程选型及 do { ... } while (0) 宏惯用法。",
+      "controversyKind": null
+    },
+    {
+      "id": "16-18",
+      "paperId": "16",
+      "title": "static三种用法",
+      "status": "expanded",
+      "summary": "构建三种用法完整对比矩阵，补充 ELF 符号绑定属性与编译器优化收益。",
+      "controversyKind": null
+    },
+    {
+      "id": "16-24",
+      "paperId": "16",
+      "title": "数据模型",
+      "status": "expanded",
+      "summary": "补充数据库三大模型与数据结构逻辑结构双重视角及争议说明，明确数据模型三要素。",
+      "controversyKind": "dual_key"
+    },
+    {
+      "id": "16-25",
+      "paperId": "16",
+      "title": "结构体和联合体",
+      "status": "expanded",
+      "summary": "补充 struct/union 对比表、嵌入式寄存器位域与大小端示例，明确 C17 与 C++ 类型双关边界。",
+      "controversyKind": null
+    },
+    {
+      "id": "16-26",
+      "paperId": "16",
+      "title": "存储期",
+      "status": "expanded",
+      "summary": "补全 C17 四类存储期对比矩阵、malloc/calloc 差异及嵌入式固定块内存池工程实践。",
+      "controversyKind": null
+    },
+    {
+      "id": "16-27",
+      "paperId": "16",
+      "title": "const与宏",
+      "status": "expanded",
+      "summary": "补充完整对比表，重点强调 C17 const 非编译期常量表达式陷阱及 Flash .rodata 优化。",
+      "controversyKind": null
+    },
+    {
+      "id": "16-28",
+      "paperId": "16",
+      "title": "数组和指针",
+      "status": "expanded",
+      "summary": "补充 C17 数组退化四大例外、汇编访存差异及跨文件 extern 错配/字面量修改陷阱。",
+      "controversyKind": null
+    },
+    {
+      "id": "16-29",
+      "paperId": "16",
+      "title": "自增顺序",
+      "status": "expanded",
+      "summary": "补充逐行状态追踪表、gcc -std=c17 实测验证、C17 顺序点 UB 边界及 C89 main() 说明。",
+      "controversyKind": null
+    },
+    {
+      "id": "16-30",
+      "paperId": "16",
+      "title": "回调求积",
+      "status": "fixed",
+      "summary": "核验原题图并标注 INCp=&inc 印刷错误争议，补全 C17 可编译参考代码、gcc 实测输出 110 及值传递/词法解析说明。",
+      "controversyKind": "exam_typo"
+    },
+    {
+      "id": "16-31",
+      "paperId": "16",
+      "title": "约瑟夫递推",
+      "status": "fixed",
+      "summary": "核验原题图并标注边界矛盾争议，补全约瑟夫递推数学证明、小规模手算表及 C17 实测代码（603/606）。",
+      "controversyKind": "exam_typo"
+    },
+    {
+      "id": "16-32",
+      "paperId": "16",
+      "title": "完整出列序列",
+      "status": "fixed",
+      "summary": "修复原参考代码使用无校验 VLA 的安全隐患，升级为标准 C17 防溢出实现并经 GCC 实测验证。",
+      "controversyKind": null
+    },
+    {
+      "id": "17-01",
+      "paperId": "17",
+      "title": "函数指针数组",
+      "status": "expanded",
+      "summary": "补充右左法则分步拆解、typedef 嵌入式跳转表用法及空指针/越界防护。",
+      "controversyKind": null
+    },
+    {
+      "id": "17-02",
+      "paperId": "17",
+      "title": "计数器回绕",
+      "status": "fixed",
+      "summary": "核验原题图并标注 Word 首字母大写排版笔误，补充整型提升、模 256 回绕机制及 -Wtype-limits 诊断。",
+      "controversyKind": "exam_typo"
+    },
+    {
+      "id": "17-03",
+      "paperId": "17",
+      "title": "交换变量",
+      "status": "fixed",
+      "summary": "核验原题图精确输出格式（a=80;  b=100）并标注大小写笔误争议，补充野指针与异或交换陷阱对比。",
+      "controversyKind": "exam_typo"
+    },
+    {
+      "id": "17-04",
+      "paperId": "17",
+      "title": "矩阵指针",
+      "status": "fixed",
+      "summary": "经 gcc -std=c17 实测验证输出 13,8,2，补充二维内存排布图、指针步长拆解及严格 C17 跨行子对象 UB 争议说明。",
+      "controversyKind": "standard_diff"
+    },
+    {
+      "id": "17-05",
+      "paperId": "17",
+      "title": "斐波那契",
+      "status": "expanded",
+      "summary": "补充朴素递归复杂度缺陷、uint32/uint64 精确溢出边界验证（F(93)/F(94)）及矩阵快速幂/Flash 查表延伸。",
+      "controversyKind": null
+    },
+    {
+      "id": "18-01",
+      "paperId": "18",
+      "title": "三极管偏置",
+      "status": "expanded",
+      "summary": "补充四工作区完整对比表、物理载流子机理、波形削波失真及与 MOSFET 区域命名对照。",
+      "controversyKind": null
+    },
+    {
+      "id": "18-02",
+      "paperId": "18",
+      "title": "磁珠与电感",
+      "status": "expanded",
+      "summary": "补充 Z(f)=R(f)+jX(f) 模型对比表、磁珠直流偏置降额与低频失效坑及切地磁珠实战延伸。",
+      "controversyKind": null
+    },
+    {
+      "id": "18-03",
+      "paperId": "18",
+      "title": "线与",
+      "status": "expanded",
+      "summary": "补充 OD/OC 真值机理、I2C 上拉电阻上下限解析公式、推挽直通风险及多主仲裁延伸。",
+      "controversyKind": null
+    },
+    {
+      "id": "18-04",
+      "paperId": "18",
+      "title": "滤波器",
+      "status": "expanded",
+      "summary": "补全六维选型对比表、高频运放馈通陷阱、无源 RC 级联负载效应及 ADC 前端抗混叠实践。",
+      "controversyKind": null
+    },
+    {
+      "id": "18-05",
+      "paperId": "18",
+      "title": "阻抗选择",
+      "status": "expanded",
+      "summary": "补充双端口分压公式推导、四类放大器阻抗矩阵、RF 阻抗匹配辨析及负反馈改造口诀。",
+      "controversyKind": null
+    },
+    {
+      "id": "18-06",
+      "paperId": "18",
+      "title": "零漂",
+      "status": "expanded",
+      "summary": "补充 BJT 三大温漂量化指标、首级放大主导机理及差分对/斩波运放/软件校零工程对策。",
+      "controversyKind": null
+    },
+    {
+      "id": "18-07",
+      "paperId": "18",
+      "title": "跟随器",
+      "status": "expanded",
+      "summary": "补充电压串联负反馈公式推导、功率放大本质及单位增益稳定/容性负载振荡等实战陷阱。",
+      "controversyKind": null
+    },
+    {
+      "id": "18-08",
+      "paperId": "18",
+      "title": "双管反馈",
+      "status": "fixed",
+      "summary": "修复原数据 shortAnswer 截断缺陷（“精确值依两管”），核对原电路图并用 Python 联立 KCL 验证三档精度结果（6.60 V / 6.53 V / 6.48 V）及两管放大区条件。",
+      "controversyKind": null
+    },
+    {
+      "id": "19-01",
+      "paperId": "19",
+      "title": "八种声明",
+      "status": "expanded",
+      "summary": "补全 8 种经典声明的右左法则逐条拆解、sizeof/步长易错对比及二维数组形参延伸。",
+      "controversyKind": null
+    },
+    {
+      "id": "19-02",
+      "paperId": "19",
+      "title": "循环判定",
+      "status": "expanded",
+      "summary": "从控制流与编译器 Loop Inversion 视角拆解差异，补充 continue 跳转陷阱与宏惯用法。",
+      "controversyKind": null
+    },
+    {
+      "id": "19-03",
+      "paperId": "19",
+      "title": "无限循环",
+      "status": "expanded",
+      "summary": "补充两种标准写法、汇编等价性、MSVC/MISRA 告警差异及 RTOS 任务阻塞/裸机 main 返回行为。",
+      "controversyKind": null
+    },
+    {
+      "id": "19-04",
+      "paperId": "19",
+      "title": "队列与栈",
+      "status": "expanded",
+      "summary": "结合 ARM Cortex-M 满递减栈与嵌入式环形队列实战展开对比，补充判满与并发安全要点。",
+      "controversyKind": null
+    },
+    {
+      "id": "19-05",
+      "paperId": "19",
+      "title": "static与const",
+      "status": "expanded",
+      "summary": "系统对比 static 与 const 核心职责，突出 static const 放 Flash 及 const volatile 硬件寄存器实战。",
+      "controversyKind": null
+    },
+    {
+      "id": "19-06",
+      "paperId": "19",
+      "title": "头文件保护",
+      "status": "expanded",
+      "summary": "补充 DAG 依赖展开机制、保留标识符规范、循环包含前置声明解法及与 #pragma once 对比。",
+      "controversyKind": null
+    },
+    {
+      "id": "19-08",
+      "paperId": "19",
+      "title": "判零",
+      "status": "expanded",
+      "summary": "逐项拆解布尔/浮点/指针零值比较规范，补充 IEEE-754 精度尺度、NaN、-0.0f 及 TRUE!=非零陷阱。",
+      "controversyKind": null
+    },
+    {
+      "id": "19-09",
+      "paperId": "19",
+      "title": "平台与对齐",
+      "status": "fixed",
+      "summary": "核验原题图并标注右栏裁切争议（controversy: cropped），将超长 shortAnswer 精炼至 120 字内，补全左栏推导与函数形参退化等高频考点。",
+      "controversyKind": "cropped"
+    },
+    {
+      "id": "19-10",
+      "paperId": "19",
+      "title": "自增求值",
+      "status": "expanded",
+      "summary": "补充值计算与副作用分步拆解、优先级说明、C/C++ 前置自增左值差异及 gcc 验证。",
+      "controversyKind": null
+    },
+    {
+      "id": "20-01",
+      "paperId": "20",
+      "title": "static",
+      "status": "expanded",
+      "summary": "补充嵌入式 .data/.bss 布局、编译器死代码裁剪收益及不可重入函数改造实践。",
+      "controversyKind": null
+    },
+    {
+      "id": "20-02",
+      "paperId": "20",
+      "title": "volatile",
+      "status": "expanded",
+      "summary": "补全三类完整嵌入式代码示例，重点澄清 volatile 与原子性、内存屏障及 D-Cache 的边界。",
+      "controversyKind": null
+    },
+    {
+      "id": "20-03",
+      "paperId": "20",
+      "title": "指针限定",
+      "status": "expanded",
+      "summary": "补充“左定值、右定向”权限对照表、typedef+const 经典陷阱及嵌入式寄存器常量指针用法。",
+      "controversyKind": null
+    },
+    {
+      "id": "20-04",
+      "paperId": "20",
+      "title": "MIN宏",
+      "status": "expanded",
+      "summary": "补充三层括号必要性反例、双次求值与无符号转换陷阱，及 Linux 内核 typeof 类型检查宏与 inline 方案。",
+      "controversyKind": null
+    },
+    {
+      "id": "20-05",
+      "paperId": "20",
+      "title": "五种声明",
+      "status": "expanded",
+      "summary": "补充 32/64 位平台内存占用模型、数组指针对比及同列声明漏星号陷阱。",
+      "controversyKind": null
+    },
+    {
+      "id": "20-06",
+      "paperId": "20",
+      "title": "复制越界",
+      "status": "expanded",
+      "summary": "补充逐字节越界剖析、const char* 规范、strncpy 不补 '\\0' 陷阱及 snprintf/ASan 防护。",
+      "controversyKind": null
+    },
+    {
+      "id": "20-07",
+      "paperId": "20",
+      "title": "堆与栈",
+      "status": "expanded",
+      "summary": "构建七维度堆/栈对比表，澄清内存堆与二叉堆区别，补充 FreeRTOS 任务栈来源及防碰撞实践。",
+      "controversyKind": null
+    },
+    {
+      "id": "20-08",
+      "paperId": "20",
+      "title": "元素计数",
+      "status": "expanded",
+      "summary": "补充数组形参退化反例、外层括号必要性、Linux 内核编译期指针拦截原理及 C++ std::size 延伸。",
+      "controversyKind": null
+    },
+    {
+      "id": "20-09",
+      "paperId": "20",
+      "title": "固定地址跳转",
+      "status": "expanded",
+      "summary": "补全函数指针强转语法拆解、typedef 写法及 Cortex-M Bootloader 跳转 App 完整实战流程与栈帧切换陷阱。",
+      "controversyKind": null
+    },
+    {
+      "id": "20-10",
+      "paperId": "20",
+      "title": "对齐填充",
+      "status": "expanded",
+      "summary": "补充逐字节内存布局图、gcc offsetof/_Static_assert 实测验证、尾部填充原理解释及 Cortex-M0 packed 陷阱。",
+      "controversyKind": null
+    },
+    {
+      "id": "21-19",
+      "paperId": "21",
+      "title": "三路多数表决",
+      "status": "fixed",
+      "summary": "核对原题图 6 项规范要求，补全缺失的标准车载函数头注释与 MISRA-C 花括号/括号规范，给出比较次数最优性证明并经 GCC C17 全分支验证。",
+      "controversyKind": null
+    },
+    {
+      "id": "21-20",
+      "paperId": "21",
+      "title": "定点温度换算",
+      "status": "fixed",
+      "summary": "核对原题图 5 项规范要求，升级为带完整车载函数头注释与 16 位 MCU 防溢出 long 中间变量的 C17 实现，经 Python Decimal 全区间穷举与 GCC 验证 100% 精确。",
+      "controversyKind": null
+    },
+    {
+      "id": "22-01",
+      "paperId": "22",
+      "title": "九位回文",
+      "status": "expanded",
+      "summary": "补全 32 位定宽类型说明、gcc -std=c17 验证逐轮执行轨迹、16 位 MCU/32 位全范围溢出边界与面试延伸。",
+      "controversyKind": null
+    },
+    {
+      "id": "22-02",
+      "paperId": "22",
+      "title": "矩阵对角线",
+      "status": "expanded",
+      "summary": "经 gcc -std=c17 验证，补充奇数/偶数阶通用去重逻辑、累加溢出与二维数组形参退化说明。",
+      "controversyKind": null
+    },
+    {
+      "id": "22-03",
+      "paperId": "22",
+      "title": "宏替换",
+      "status": "expanded",
+      "summary": "经 gcc -std=c17 验证输出 33，补充预处理展开步骤、双层括号规范与 static inline 对比。",
+      "controversyKind": null
+    },
+    {
+      "id": "22-04",
+      "paperId": "22",
+      "title": "联合体与端序",
+      "status": "expanded",
+      "summary": "经 gcc -std=c17 验证小端输出 'a'，补充大小端内存字节布局、C17 §6.5.2.3 与 C++ 差异说明。",
+      "controversyKind": "standard_diff"
+    },
+    {
+      "id": "22-05",
+      "paperId": "22",
+      "title": "指针数组初始化",
+      "status": "expanded",
+      "summary": "补全四个选项的声明类型解析、数组不可赋值与未初始化指针的双重错误说明。",
+      "controversyKind": null
+    },
+    {
+      "id": "22-06",
+      "paperId": "22",
+      "title": "整除循环",
+      "status": "expanded",
+      "summary": "经 gcc -std=c17 验证得 i=4, k=264, j=24，补充逐轮轨迹、全部正整数解与 C17 负数取模规则。",
+      "controversyKind": null
+    },
+    {
+      "id": "22-07",
+      "paperId": "22",
+      "title": "幂次累加",
+      "status": "expanded",
+      "summary": "经 gcc -std=c17 验证输出 s(2,3)=6，补充逐轮状态表与 C99/C17 循环变量作用域实践。",
+      "controversyKind": null
+    },
+    {
+      "id": "22-08",
+      "paperId": "22",
+      "title": "元素与地址",
+      "status": "fixed",
+      "summary": "核对原图 22-08.webp，修正 raw_06.json 中误将 C(&a+1) 标为 acceptableKeys 而将 D(&a[0]) 标错的严重错误，更正 acceptableKeys 为 [\"D\"]。",
+      "controversyKind": "dual_key"
+    },
+    {
+      "id": "22-09",
+      "paperId": "22",
+      "title": "求和程序检查",
+      "status": "expanded",
+      "summary": "对照原图 22-09.webp 核实各行代码，补充 `{3*0}` 与 `{3*1}` 的经典初始化陷阱与 C17 合规要求。",
+      "controversyKind": "exam_typo"
+    },
+    {
+      "id": "22-10",
+      "paperId": "22",
+      "title": "逻辑与",
+      "status": "expanded",
+      "summary": "经 gcc -std=c17 验证输出 2,1，补充 `&&` 与 `&` 区分、短路求值与 `!!x` 规范化技巧。",
+      "controversyKind": null
+    },
+    {
+      "id": "22-11",
+      "paperId": "22",
+      "title": "数组大小",
+      "status": "expanded",
+      "summary": "经 gcc -std=c17 验证 sizeof(a)==200，补充 C17 数组退化三大例外与 Linux ARRAY_SIZE 安全宏。",
+      "controversyKind": null
+    },
+    {
+      "id": "22-12",
+      "paperId": "22",
+      "title": "有序插入",
+      "status": "expanded",
+      "summary": "核对原图 22-12.webp 并用 gcc -std=c17 验证修正代码输出 abcefhiklnqtw，补充 acceptedTextAnswers 与无符号回绕分析。",
+      "controversyKind": "cropped"
+    },
+    {
+      "id": "22-13",
+      "paperId": "22",
+      "title": "奇偶累加",
+      "status": "expanded",
+      "summary": "核对原图 22-13.webp 并用 gcc -std=c17 验证输出 even=30, odd=25，补充 acceptedTextAnswers 与边界补偿陷阱。",
+      "controversyKind": "cropped"
+    },
+    {
+      "id": "22-14",
+      "paperId": "22",
+      "title": "复制后内存",
+      "status": "expanded",
+      "summary": "经 gcc -std=c17 验证输出 f，补充逐字节内存快照、`strncpy` 零填充对比与安全擦除延伸。",
+      "controversyKind": null
+    },
+    {
+      "id": "22-15",
+      "paperId": "22",
+      "title": "条件编译",
+      "status": "expanded",
+      "summary": "补全 `#ifdef` 与 `#if`（`#define PC 0`）的关键差异、`-Wundef` 实践与 `defined()` 组合写法。",
+      "controversyKind": null
+    },
+    {
+      "id": "22-16",
+      "paperId": "22",
+      "title": "字符计数",
+      "status": "fixed",
+      "summary": "修复 raw_06.json 中 shortAnswer 尾部截断问题，核对原图 22-16.webp 完整还原平台吞反斜杠瑕疵，补充 gets_s 与 fgets 区别及 C11 Annex K 说明。",
+      "controversyKind": "cropped"
+    },
+    {
+      "id": "23-01",
+      "paperId": "23",
+      "title": "传感器读数",
+      "status": "expanded",
+      "summary": "构建物理层-总线层-驱动层-算法层的完整嵌入式排查框架，补充接触式/红外发射率及物温/体温模式差异。",
+      "controversyKind": null
+    },
+    {
+      "id": "23-02",
+      "paperId": "23",
+      "title": "结构体与联合体",
+      "status": "expanded",
+      "summary": "补全完整 C17 示例代码、对齐与尾部填充规则、sizeof 不求值特性及嵌入式 packed 结构体风险。",
+      "controversyKind": null
+    },
+    {
+      "id": "23-03",
+      "paperId": "23",
+      "title": "数组最大值",
+      "status": "expanded",
+      "summary": "经 gcc -std=c17 验证，升级参考代码加入空指针/零长度安全检查与尾后哨兵指针写法。",
+      "controversyKind": null
+    },
+    {
+      "id": "23-04",
+      "paperId": "23",
+      "title": "差分线数",
+      "status": "expanded",
+      "summary": "核对原图 23-04.webp 确认双解合理性，补充差分门限、SGND 共模范围、120Ω 终端匹配与 UART TC 切换时机。",
+      "controversyKind": "dual_key"
+    },
+    {
+      "id": "23-05",
+      "paperId": "23",
+      "title": "精度与分辨率",
+      "status": "expanded",
+      "summary": "补充 1 LSB 与 TUE 定量数值推导、Accuracy/Precision 辨析以及 ENOB 与过采样追问。",
+      "controversyKind": null
+    },
+    {
+      "id": "23-06",
+      "paperId": "23",
+      "title": "关键字",
+      "status": "expanded",
+      "summary": "补全四个关键字结构化对比表、MMIO `const volatile` 组合示例与原子性/链接误区。",
+      "controversyKind": null
+    },
+    {
+      "id": "23-07",
+      "paperId": "23",
+      "title": "ADC与DAC",
+      "status": "expanded",
+      "summary": "结合 RM0090 核实 STM32F407 的 ADC/DAC/DMA 规格，补充 STM32F103C8T6 无 DAC 避坑点与 DMA 触发链路。",
+      "controversyKind": null
+    },
+    {
+      "id": "23-08",
+      "paperId": "23",
+      "title": "TIM1定时",
+      "status": "expanded",
+      "summary": "核对 RM0008 TIM1 章节，验证 PSC/ARR/RCR 公式并补全寄存器级 C 代码、UIF 假中断避坑与 TIM1_UP_IRQn 说明。",
+      "controversyKind": null
+    },
+    {
+      "id": "23-09",
+      "paperId": "23",
+      "title": "RC滤波",
+      "status": "expanded",
+      "summary": "核对原图 23-09.webp 并用 Python 精确求解二阶传递函数与极点（f_-3dB≈775.5 Hz），补充 PWM-DAC 纹波与带载分压分析。",
+      "controversyKind": null
+    },
+    {
+      "id": "23-10",
+      "paperId": "23",
+      "title": "差分放大与比较",
+      "status": "fixed",
+      "summary": "修复 raw_06.json 中 shortAnswer 尾部截断问题，核对原图 23-10.webp 补全 LMV321/LM393 器件型号、差分增益推导与迟滞/CMRR 工程分析。",
+      "controversyKind": null
+    },
+    {
+      "id": "23-12",
+      "paperId": "23",
+      "title": "采样精度",
+      "status": "expanded",
+      "summary": "构建硬件-配置-软件三维 ADC 精度优化方案，补充 SAR 充电时间公式、VREFINT 实时反算与平均无法消系统偏差要点。",
+      "controversyKind": null
+    },
+    {
+      "id": "24-01",
+      "paperId": "24",
+      "title": "赋值与逻辑与",
+      "status": "expanded",
+      "summary": "经 gcc -std=c17 验证输出 1，补充与 Python/JS `and` 的差异及 `&&` 与 `=` 优先级对比。",
+      "controversyKind": null
+    },
+    {
+      "id": "24-02",
+      "paperId": "24",
+      "title": "数组补零",
+      "status": "expanded",
+      "summary": "补充 C17 §6.7.9p21 聚合初始化条款、`{1}` 误区、C17 vs C23 `{}` 差异与 RTOS 大局部数组栈风险。",
+      "controversyKind": null
+    },
+    {
+      "id": "24-03",
+      "paperId": "24",
+      "title": "右移",
+      "status": "expanded",
+      "summary": "补充 C17 负数右移实现定义、`-3 >> 1` (-2) 与 `-3 / 2` (-1) 截断方向差异及移位位宽越界 UB。",
+      "controversyKind": null
+    },
+    {
+      "id": "24-04",
+      "paperId": "24",
+      "title": "立方宏",
+      "status": "expanded",
+      "summary": "核对原图 24-04.webp 确认四项展开结果，补充 `100 / tri(1+1)` 缺外层括号反例与三次求值副作用。",
+      "controversyKind": "cropped"
+    },
+    {
+      "id": "24-05",
+      "paperId": "24",
+      "title": "逗号表达式",
+      "status": "expanded",
+      "summary": "经 gcc -std=c17 验证得 30，补充逗号运算符与函数参数分隔符区别及 C/C++ 左值语义差异。",
+      "controversyKind": null
+    },
+    {
+      "id": "24-06",
+      "paperId": "24",
+      "title": "数组赋值",
+      "status": "expanded",
+      "summary": "补充不可修改左值语义、数组 vs 指针赋值对比、缓冲区容量分析及结构体包裹数组赋值特例。",
+      "controversyKind": null
+    },
+    {
+      "id": "24-07",
+      "paperId": "24",
+      "title": "内部链接",
+      "status": "expanded",
+      "summary": "补全四种存储类别在文件/块作用域下的合法性对比表、存储期与链接属性辨析及 ELF 符号表延伸。",
+      "controversyKind": null
+    },
+    {
+      "id": "24-08",
+      "paperId": "24",
+      "title": "整型提升",
+      "status": "expanded",
+      "summary": "经 gcc -std=c17 验证输出 300 44，补充整型提升与默认参数提升细节及 `~x == 0x00` 经典反直觉案例。",
+      "controversyKind": null
+    },
+    {
+      "id": "24-09",
+      "paperId": "24",
+      "title": "数组指针",
+      "status": "expanded",
+      "summary": "补充右左法则逐项解析、数组指针步长、二维数组传参退化与 typedef 简化工程写法。",
+      "controversyKind": null
+    },
+    {
+      "id": "24-10",
+      "paperId": "24",
+      "title": "数组尾后",
+      "status": "expanded",
+      "summary": "经 gcc -std=c17 验证输出 2 5，补充内存地址步长图示与严格指针来源模型说明。",
+      "controversyKind": "standard_diff"
+    },
+    {
+      "id": "24-11",
+      "paperId": "24",
+      "title": "宏副作用",
+      "status": "verified",
+      "summary": "依据 C17 §6.5p2 核验确认未定义行为（no_valid_option），补充 gcc -Wsequence-point 警告与 C/C++ 顺序点边界。",
+      "controversyKind": "no_valid_option"
+    },
+    {
+      "id": "24-12",
+      "paperId": "24",
+      "title": "函数声明",
+      "status": "expanded",
+      "summary": "补充 C17 §6.2.2p5 依据、函数声明 vs 变量声明的 `extern` 差异及 `int fun()` vs `int fun(void)` 原型陷阱。",
+      "controversyKind": null
+    },
+    {
+      "id": "24-13",
+      "paperId": "24",
+      "title": "联合体对齐",
+      "status": "fixed",
+      "summary": "核对原图 24-13.webp 修正 raw_06.json 中“缺失外层括号”的不实描述（实际仅漏匿名 union 末尾分号），并用 gcc -std=c17 验证结构体占 12 字节。",
+      "controversyKind": "exam_typo"
+    },
+    {
+      "id": "24-14",
+      "paperId": "24",
+      "title": "复杂声明",
+      "status": "expanded",
+      "summary": "补充声明解析树、中文中心词辨析法与 `signal()` 复杂声明实战拆解。",
+      "controversyKind": null
+    },
+    {
+      "id": "24-15",
+      "paperId": "24",
+      "title": "宏展开",
+      "status": "expanded",
+      "summary": "经 gcc -std=c17 验证得 55，补充两阶段展开过程、enum 常量替代方案及防递归展开规则。",
+      "controversyKind": null
+    },
+    {
+      "id": "24-16",
+      "paperId": "24",
+      "title": "空指针大小",
+      "status": "expanded",
+      "summary": "区分指针变量大小与 sizeof(NULL) 宏展开类型差异，补充 8/16/32/64 位及哈佛架构与 C23 nullptr 延伸。",
+      "controversyKind": null
+    },
+    {
+      "id": "24-17",
+      "paperId": "24",
+      "title": "交换宏",
+      "status": "expanded",
+      "summary": "核对原图 24-17/24-17b.webp，补全展开报错分析、do-while(0) 原理、同名变量遮蔽陷阱及异或交换缺陷对比。",
+      "controversyKind": null
+    },
+    {
+      "id": "24-18",
+      "paperId": "24",
+      "title": "地址打印",
+      "status": "expanded",
+      "summary": "补充 C17 §6.5.3.2p3 `&*` 抵消规则、`%u` 打印指针 UB 与 64 位截断风险及 `uintptr_t` 用法。",
+      "controversyKind": "standard_diff"
+    },
+    {
+      "id": "24-19",
+      "paperId": "24",
+      "title": "冒泡排序",
+      "status": "expanded",
+      "summary": "经 gcc -std=c17 验证，升级参考代码为 `last_swap` 边界收缩版本，补充稳定性与 `size_t` 下溢防护。",
+      "controversyKind": null
+    },
+    {
+      "id": "24-20",
+      "paperId": "24",
+      "title": "单链表删除",
+      "status": "expanded",
+      "summary": "经 gcc -std=c17 验证，补充二级指针断链图解、全匹配删除指针步进防跳过要点及嵌入式静态内存池延伸。",
+      "controversyKind": null
+    },
+    {
+      "id": "25-01",
+      "paperId": "25",
+      "title": "计算机使用人数",
+      "status": "expanded",
+      "summary": "经 Python 全状态穷举验证唯一解 k=12，补充下反对关系真值表与“仅一假”变式对比。",
+      "controversyKind": null
+    },
+    {
+      "id": "25-02",
+      "paperId": "25",
+      "title": "真假日期",
+      "status": "expanded",
+      "summary": "核对原图 25-02.webp 并用 Python 穷举 7 天验证唯一交集为周一，补充异或状态翻转模型与析取命题解读。",
+      "controversyKind": null
+    },
+    {
+      "id": "25-03",
+      "paperId": "25",
+      "title": "配对推理",
+      "status": "expanded",
+      "summary": "经 Python 全排列穷举验证唯一解（甲B/乙C/丙A，年龄甲>乙>丙），补全隐含反自反约束推导。",
+      "controversyKind": null
+    },
+    {
+      "id": "25-04",
+      "paperId": "25",
+      "title": "真假陈述",
+      "status": "expanded",
+      "summary": "经 Python 验证唯一解为英（燕说真话），补充矛盾法与全穷举真值表。",
+      "controversyKind": null
+    },
+    {
+      "id": "25-05",
+      "paperId": "25",
+      "title": "圆桌排座",
+      "status": "expanded",
+      "summary": "核对原图 25-05.webp 并用 Python 穷举验证两种语义均得唯一排座（B 夫妇隔开），补全四步推理与逐条复核。",
+      "controversyKind": null
+    },
+    {
+      "id": "25-06",
+      "paperId": "25",
+      "title": "逻辑表达式",
+      "status": "expanded",
+      "summary": "经 gcc -std=c17 验证得 1，补充优先级化简轨迹与嵌入式 `reg & FLAG == 0` 经典优先级陷阱。",
+      "controversyKind": null
+    },
+    {
+      "id": "25-07",
+      "paperId": "25",
+      "title": "小写判断",
+      "status": "expanded",
+      "summary": "补充反例验算、`<ctype.h>` 传有符号 `char` 触发 UB 的避坑指南及 ASCII `0x20` 大小写转换技巧。",
+      "controversyKind": "standard_diff"
+    },
+    {
+      "id": "25-08",
+      "paperId": "25",
+      "title": "long格式",
+      "status": "expanded",
+      "summary": "补全四项 C17 规范对照、LP64/ILP32 移植隐患、`<inttypes.h>` PRId32 宏及自定义日志格式检查属性。",
+      "controversyKind": null
+    },
+    {
+      "id": "25-09",
+      "paperId": "25",
+      "title": "循环退出",
+      "status": "expanded",
+      "summary": "补全四种语句控制流对比代码、`switch` 嵌套循环 `break` 误区及 `while` 中 `continue` 死循环陷阱。",
+      "controversyKind": null
+    },
+    {
+      "id": "25-10",
+      "paperId": "25",
+      "title": "逻辑真",
+      "status": "expanded",
+      "summary": "补充 `isdigit(c) == true` 经典陷阱、`_Bool` 转换规则与寄存器位掩码判真避坑。",
+      "controversyKind": null
+    },
+    {
+      "id": "25-11",
+      "paperId": "25",
+      "title": "悬挂else",
+      "status": "expanded",
+      "summary": "补充悬挂 else 语法树对比示例、花括号隔离规则及 MISRA-C 与 GCC `-Wdangling-else` 规范。",
+      "controversyKind": null
+    },
+    {
+      "id": "25-12",
+      "paperId": "25",
+      "title": "字符串大小",
+      "status": "expanded",
+      "summary": "经 gcc -std=c17 验证 sizeof(array)==8，补充 `char s[7]=\"student\"` 无终止符陷阱与 Flash 常量数组优化。",
+      "controversyKind": null
+    },
+    {
+      "id": "25-13",
+      "paperId": "25",
+      "title": "标识符",
+      "status": "expanded",
+      "summary": "补充 C17 §7.1.3 保留标识符规则、头文件保护宏勿用 `_XXX_H` 避坑与 C99/C11 `_Keyword` 兼容设计原理。",
+      "controversyKind": null
+    },
+    {
+      "id": "25-14",
+      "paperId": "25",
+      "title": "元素地址",
+      "status": "fixed",
+      "summary": "核对原图 25-14.webp，修正 raw_06.json 文本认可 C 却未将其设为 acceptable 的不一致，增设 acceptableKeys: [\"C\"] 并补充寄存器偏移经典事故。",
+      "controversyKind": "dual_key"
+    },
+    {
+      "id": "25-15",
+      "paperId": "25",
+      "title": "字符串赋值",
+      "status": "expanded",
+      "summary": "补充 A 项自动补零与无长度初始化差异、`const char *` 指向 Flash/只读区写入故障说明。",
+      "controversyKind": null
+    },
+    {
+      "id": "25-16",
+      "paperId": "25",
+      "title": "二级指针",
+      "status": "fixed",
+      "summary": "核对原图 25-16.webp 发现格式串 `\"%d, \"` 含逗号后空格，补充 exam_typo 争议标注、acceptedTextAnswers 及单句 printf UB 对比。",
+      "controversyKind": "exam_typo"
+    },
+    {
+      "id": "25-17",
+      "paperId": "25",
+      "title": "break与continue",
+      "status": "expanded",
+      "summary": "经 gcc -std=c17 验证得 a=8, b=22，补充逐轮追踪表、等差数列解析解及 `b=2` 变式负数取余分析。",
+      "controversyKind": null
+    },
+    {
+      "id": "25-18",
+      "paperId": "25",
+      "title": "八进制转换",
+      "status": "expanded",
+      "summary": "补充按权展开与二进制 3-to-4 分组双解法、acceptedTextAnswers 及 C 前导零八进制字面量陷阱。",
+      "controversyKind": null
+    },
+    {
+      "id": "25-19",
+      "paperId": "25",
+      "title": "数列规律",
+      "status": "expanded",
+      "summary": "经 Python 验证通项与三级差分法一致得 150，补充 acceptedTextAnswers 与差分反推过程。",
+      "controversyKind": null
+    },
+    {
+      "id": "25-20",
+      "paperId": "25",
+      "title": "复制函数与返回值",
+      "status": "expanded",
+      "summary": "经 gcc -std=c17 验证，补充空串边界跟踪、assert+运行期防御、`restrict` 重叠 UB 与链式调用实例。",
+      "controversyKind": null
+    },
+    {
+      "id": "26-01",
+      "paperId": "26",
+      "title": "数组尾地址",
+      "status": "expanded",
+      "summary": "经 gcc -std=c17 验证输出 6，补充内存地址步长拆解、acceptedTextAnswers 与二维数组变式对比。",
+      "controversyKind": "standard_diff"
+    },
+    {
+      "id": "26-02",
+      "paperId": "26",
+      "title": "字符指针数组",
+      "status": "expanded",
+      "summary": "经 gcc -std=c17 验证输出 d，补充 `[]` 与 `*` 优先级拆解、acceptedTextAnswers 及误算 `'n'` 的对照。",
+      "controversyKind": null
+    },
+    {
+      "id": "26-03",
+      "paperId": "26",
+      "title": "二进制置位数",
+      "status": "expanded",
+      "summary": "经 gcc -std=c17 验证 fun(2021)==8，补充逐轮二进制消 1 轨迹、`INT_MIN - 1` UB 警示与 2 的幂判断延伸。",
+      "controversyKind": null
+    },
+    {
+      "id": "26-04",
+      "paperId": "26",
+      "title": "自增分词",
+      "status": "expanded",
+      "summary": "经 gcc -std=c17 验证输出 c=12 (a=6, b=7)，补充贪心词法切分步骤、acceptedTextAnswers 及 `y/*p` 经典事故。",
+      "controversyKind": null
+    }
+  ]
+}

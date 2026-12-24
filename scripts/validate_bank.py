@@ -120,6 +120,10 @@ def validate(mode: str):
                 errors.append(f"{qid}: invalid audit.status")
             if q.get("difficulty") not in (1, 2, 3):
                 errors.append(f"{qid}: invalid difficulty")
+            if q.get("controversy"):
+                ckind = q["controversy"].get("kind")
+                if ckind not in ("standard_diff", "exam_typo", "dual_key", "no_valid_option", "cropped"):
+                    errors.append(f"{qid}: invalid controversy.kind {ckind}")
 
     if len(referenced_imgs) != 323:
         errors.append(f"Expected 323 referenced images, got {len(referenced_imgs)}")

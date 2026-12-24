@@ -17,9 +17,8 @@
       "survey": 3,
       "short_answer": 10,
       "single": 1,
-      "code_output": 1,
-      "translation": 1,
-      "coding": 1
+      "coding": 2,
+      "translation": 1
     }
   },
   {
@@ -35,7 +34,9 @@
     "gapNote": null,
     "note": "",
     "typeCounts": {
-      "coding": 3
+      "circuit": 1,
+      "short_answer": 1,
+      "coding": 1
     }
   },
   {
@@ -53,8 +54,7 @@
     "gapNote": null,
     "note": "",
     "typeCounts": {
-      "coding": 1,
-      "circuit": 2,
+      "circuit": 3,
       "short_answer": 3
     }
   },
@@ -88,8 +88,8 @@
     "gapNote": null,
     "note": "",
     "typeCounts": {
-      "short_answer": 10,
-      "coding": 1,
+      "coding": 4,
+      "short_answer": 7,
       "code_output": 1
     }
   },
@@ -127,9 +127,9 @@
     "gapNote": null,
     "note": "",
     "typeCounts": {
-      "short_answer": 14,
+      "short_answer": 13,
       "code_output": 2,
-      "coding": 1
+      "coding": 2
     }
   },
   {
@@ -148,8 +148,8 @@
     "note": "前两题按 C++17 的内建运算和普通函数讨论。其余按 C 讨论。第 10 题的 A、B、C 是三项返回要求。",
     "typeCounts": {
       "single": 2,
-      "short_answer": 2,
-      "coding": 2,
+      "short_answer": 1,
+      "coding": 3,
       "code_output": 4
     }
   },
@@ -169,8 +169,9 @@
     "note": "第 1～14 题为综合部分，15～19 为单片机，20～24 为 C 语言。",
     "typeCounts": {
       "circuit": 7,
-      "short_answer": 15,
-      "coding": 2
+      "fill": 4,
+      "short_answer": 8,
+      "coding": 5
     }
   },
   {
@@ -188,9 +189,9 @@
     "gapNote": null,
     "note": "电路方案用于笔试原理分析，未做实物设计验证。",
     "typeCounts": {
-      "circuit": 6,
-      "coding": 3,
-      "short_answer": 6
+      "circuit": 5,
+      "short_answer": 7,
+      "coding": 3
     }
   },
   {
@@ -227,9 +228,9 @@
     "gapNote": null,
     "note": "",
     "typeCounts": {
-      "code_output": 2,
+      "code_output": 3,
+      "coding": 2,
       "short_answer": 6,
-      "coding": 3,
       "circuit": 1
     }
   },
@@ -287,7 +288,7 @@
     "gapNote": null,
     "note": "",
     "typeCounts": {
-      "short_answer": 1
+      "code_output": 1
     }
   },
   {
