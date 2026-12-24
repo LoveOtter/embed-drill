@@ -343,7 +343,7 @@ export function QuestionWorkspace({
               <span className="font-semibold text-[var(--amber)]">
                 [{CONTROVERSY_LABEL[question.controversy.kind]}]
               </span>{' '}
-              {question.controversy.note}
+              <MarkdownContent content={question.controversy.note} inline className="text-xs" />
             </div>
           </div>
         )}
